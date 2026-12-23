@@ -263,9 +263,10 @@ if (VIDEO) { const v = $('video'); v.src = VIDEO; if (!calm) v.play().catch(() =
 const make=(tag,ar,enT,cls)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(ar){e.dataset.ar=ar;e.dataset.en=enT;e.textContent=en?enT:ar}return e};
 const bar=make('div');bar.id='prog';document.body.append(bar);
 const hero=$('#top'),bg=$('.hero .bg'),links=all('nav a');
-addEventListener('scroll',()=>{const y=scrollY;bar.style.scale=(y/(document.documentElement.scrollHeight-innerHeight||1))+' 1';
- if(!calm&&y<innerHeight)bg.style.translate='0 '+y*.25+'px';
- let cur;links.forEach(a=>{if($(a.hash).getBoundingClientRect().top<innerHeight*.45)cur=a});links.forEach(a=>a.classList.toggle('on',a===cur))},{passive:true});
+let raf=0;const fine=matchMedia('(hover:hover)').matches;
+addEventListener('scroll',()=>{raf||=requestAnimationFrame(()=>{raf=0;const y=scrollY;bar.style.scale=(y/(document.documentElement.scrollHeight-innerHeight||1))+' 1';
+ if(!calm&&fine&&y<innerHeight)bg.style.translate='0 '+y*.25+'px';
+ let cur;links.forEach(a=>{if($(a.hash).getBoundingClientRect().top<innerHeight*.45)cur=a});links.forEach(a=>a.classList.toggle('on',a===cur))})},{passive:true});
 if(!calm){
  for(let i=0;i<14;i++){const s=make('i','','','ember');s.style.cssText=`left:${Math.random()*100}%;animation-delay:${Math.random()*7}s`;hero.append(s)}
  const rv=new IntersectionObserver(es=>es.filter(e=>e.isIntersecting).forEach((e,i)=>{const t=e.target;t.style.setProperty('--w',i*90+'ms');t.classList.add('in');rv.unobserve(t);setTimeout(()=>t.classList.remove('rv','in'),1600)}),{threshold:.12});
@@ -352,20 +353,45 @@ input,select,textarea{font-size:16px!important}input:not([type=checkbox]):not([t
 .gal{gap:10px}.map,.map iframe{min-height:0}.map{aspect-ratio:1;border-radius:20px}
 summary{min-height:52px;display:flex;align-items:center;justify-content:space-between}
 }
+@media(max-width:700px){
+.cols ul{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px}
+.cols li label{grid-template-columns:1fr!important;grid-template-rows:auto;justify-items:center;align-content:start;text-align:center!important;row-gap:2px;padding:14px 8px 10px!important}
+.cols li i,.cols li b,.cols li span,.cols li em,.cols label:after{grid-column:1!important;grid-row:auto!important}
+.cols li i{order:-1;width:56px!important;height:56px!important;margin-bottom:6px}.cols li b{font-size:1.15rem}.cols li span{font-size:.85rem}.cols li em{margin-top:auto}.cols label:after{margin-top:6px}
+.cols li.star{grid-column:1/-1!important}.cols{touch-action:pan-y}
+#reserve{padding-inline:10px}#reserve>div{padding:22px 16px}
+#reserve .wa{position:sticky;bottom:calc(var(--bar) + 10px);z-index:6;min-height:56px;box-shadow:0 10px 26px #0004}
+#slots{scrollbar-width:none;scroll-snap-type:x proximity;mask-image:linear-gradient(90deg,#0000,#000 24px,#000 calc(100% - 24px),#0000)}
+#slots button{min-height:44px;scroll-snap-align:center}.stepper{justify-content:center}
+#tray{padding:10px 12px;gap:8px}#tray span{font-size:.85rem}#tray button{min-height:44px}
+}
 @media(hover:none){.night article:hover,.night article:hover img{translate:none;scale:1}}
 a:active,button:active{scale:.97}
 </style><script>
 (()=>{
 const q=s=>document.querySelector(s),a=s=>[...document.querySelectorAll(s)];
 a('img').forEach(i=>i.decoding='async');
-const links=a('header nav a'),secs=links.map(l=>q(l.getAttribute('href')));let t=0;
-const spy=()=>{t=0;let c=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<innerHeight*.45)c=i});links.forEach((l,i)=>l.classList.toggle('on',i===c))};
-addEventListener('scroll',()=>{t||=requestAnimationFrame(spy)},{passive:true});spy();
 const n=q('.night');if(n){const d=document.createElement('div');d.className='dots';d.setAttribute('aria-hidden','true');const c=[...n.children];d.innerHTML=c.map(()=>'<i></i>').join('');n.after(d);
 const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)[...d.children].forEach((x,i)=>x.classList.toggle('on',c[i]===e.target))}),{root:n,threshold:.7});c.forEach(x=>o.observe(x))}
 q('.next')?.addEventListener('click',()=>q('.cols').scrollIntoView());
 const lb=document.createElement('dialog');lb.className='lb';lb.innerHTML='<img alt="">';document.body.append(lb);lb.onclick=()=>lb.close();
 a('.gal img').forEach(i=>{i.tabIndex=0;i.role='button';i.ariaLabel='Enlarge photo';const open=()=>{lb.firstChild.src=i.src;lb.showModal()};i.onclick=open;i.onkeydown=e=>{if(e.key==='Enter')open()}});
+})();
+</script>
+<script>
+(()=>{
+// keep the chosen time centred
+const box=$('#slots'),centre=smooth=>{const b=box.querySelector('[aria-pressed=true]');if(!b)return;const r=b.getBoundingClientRect(),p=box.getBoundingClientRect();box.scrollBy({left:r.left+r.width/2-p.left-p.width/2,behavior:smooth?'smooth':'instant'})};
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){centre();o.disconnect()}}).observe(box);
+box.addEventListener('click',()=>centre(true));
+// swipe between menu categories
+const cols=$('.cols'),tabs=$('.sets+.tabs');let x,y;
+cols.addEventListener('touchstart',e=>({clientX:x,clientY:y}=e.touches[0]),{passive:true});
+cols.addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-x;if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(t.clientY-y)*1.5)return;
+const b=[...tabs.children],i=b.findIndex(v=>v.ariaPressed==='true'),n=b[i+((dx>0)===(document.dir==='rtl')?1:-1)];
+if(n){n.click();tabs.scrollTo({left:tabs.scrollLeft+n.getBoundingClientRect().left-tabs.getBoundingClientRect().left-14,behavior:'smooth'})}},{passive:true});
+// light haptic tap (Android)
+addEventListener('click',e=>e.target.closest('button,.chips label,.cols label')&&navigator.vibrate?.(8));
 })();
 </script></body>
 </html>
