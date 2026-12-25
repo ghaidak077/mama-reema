@@ -488,6 +488,9 @@ addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue)
 @media(max-width:700px){.cols li label{grid-template-columns:1fr!important}.cols li i{width:100px!important;height:100px!important}}
 .ti{width:28px;height:28px}.sufra .round button{background:none!important;box-shadow:none!important}.sufra .round button img,.fly img{width:100%;height:100%}.fly{width:56px;height:56px}
 </style>
-<style>#time{width:100%;min-height:56px;font-size:1.4rem!important;text-align:center;cursor:pointer}#hrs{display:block;margin-top:6px}#hrs.bad{color:#b3261e;opacity:1;font-weight:700}</style>
+<style>#time{width:100%;min-height:56px;font-size:1.4rem!important;text-align:center;cursor:pointer}#hrs{display:block;margin-top:6px}#hrs.bad{color:#b3261e;opacity:1;font-weight:700}
+/* mobile slider: edge to edge, no vertical clipping */
+@media(max-width:860px){.night{margin-inline:calc(-1*var(--x));padding-inline:var(--x);scroll-padding-inline:var(--x);overflow-y:hidden}.night article.rv{opacity:1;translate:none}}
+</style>
 </body>
 </html>
