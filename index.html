@@ -146,12 +146,13 @@ body.tray .float{display:none}
 <style>
 .hero p{font-size:1.4rem;text-shadow:0 2px 12px #000a}.hero .btn:not(.gold){background:#0b2115b3;border-color:#fff9}
 .facts{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px;font-size:.95rem}.facts span:before{content:"✓ ";color:var(--au)}
-#remind{padding:8px 16px;font-size:.9rem}
 .cols span{opacity:.85;font-size:1rem}.cols ul{grid-template-columns:repeat(auto-fit,minmax(min(200px,42%),1fr));gap:14px}
 .cols li label{border-color:#14382322;padding-bottom:40px}
 .cols label:after{content:"+";position:absolute;bottom:8px;left:calc(50% - 14px);width:28px;height:28px;border-radius:50%;border:1px solid var(--au);line-height:24px;text-align:center}
 .cols label:has(:checked):after{top:auto;inset-inline-end:auto}
-#time{display:none}#slots{display:flex;gap:8px;overflow-x:auto;padding:6px 2px}#slots button{flex:none;background:#fff;color:var(--g);border-color:#14382333;padding:8px 16px}#slots [aria-pressed=true]{background:var(--g);color:#f4f1e8}
+#time{display:none}#slots{display:grid;gap:10px}#slots div{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}#slots button{background:#fff;color:var(--g);border-color:#14382333;padding:8px 4px;border-radius:12px;white-space:nowrap}
+#slots .per{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:4px;background:#1438230f;border-radius:16px}#slots .per button{border:0;background:none}#slots .per [aria-pressed=true]{background:#fff;color:var(--g);box-shadow:0 2px 8px #0002}
+#slots div:not(.per) [aria-pressed=true]{background:var(--g);color:#f4f1e8}
 </style>
 <style>
 #reema{text-align:center}#reema .lead{max-width:30em;margin:0 auto 36px}
@@ -184,8 +185,7 @@ body.tray .float{display:none}
 <!-- DRAFT STORY: invented, confirm or replace before launch -->
 <section id="reema" class="green"><h2 data-en="Mama Reema’s story">سالفة ماما ريما</h2><p class="lead" data-en="“Nobody leaves my house hungry.” Reema said it from day one. She cooked for her children, then her neighbours, until her home became where the street gathered.">«ما حد يطلع من بيتي وهو جوعان». هذي كلمة ريما من أول يوم. كانت تطبخ لعيالها، وبعدين لجيرانها، لين صار بيتها مكان الجمعة في الحارة.</p><div class="steps"><div class="step"><h3 data-en="The start">البداية</h3><p data-en="One pot, a table in the courtyard, and whoever knocked stayed for lunch.">قدر واحد وسفرة في الحوش، وكل من دق الباب تغدّى.</p></div><div class="step"><h3 data-en="The secret">السر</h3><p data-en="Omani dried lime ground by hand, and a marinade left overnight.">لومي عماني نطحنه بأيدينا، وتتبيلة تبات ليلة كاملة.</p></div><div class="step"><h3 data-en="Today">اليوم</h3><p data-en="The same table, now big enough for all of you.">نفس السفرة، بس صارت أكبر وتسعكم كلكم.</p></div></div><div class="sig"><h3 data-en="Reema’s dish: lamb with dried lime">طبق ريما: لحم باللومي</h3><p data-en="Lamb marinated with dried lime and spices, cooked slowly over charcoal.">لحم غنم متبّل باللومي والبهارات، يستوي على الفحم على مهله.</p><button type="button" id="addsig" class="gold" data-en="Add it to your booking">أضيفوه لحجزكم</button></div></section>
 <section class="green evening"><h2 data-en="From first coffee to last story">من القهوة لين آخر السالفة</h2><div class="night"><article><img src="images/welcome-dates-coffee.webp" alt="" loading="lazy"><h3 data-en="Welcome">الاستقبال</h3><p data-en="As you sit: a cup of coffee and a date.">أول ما تجلسون: فنجان قهوة وحبة تمر.</p></article><article><img src="images/mezze-hummus-bread.webp" alt="" loading="lazy"><h3 data-en="Mezze">المزّة</h3><p data-en="Small plates fill the table and open the appetite.">صحون صغيرة تترس الطاولة وتفتح النفس.</p></article><article><img src="images/grill-platter.webp" alt="" loading="lazy"><h3 data-en="The grill">المشاوي</h3><p data-en="The meat arrives off the coals, smoke first.">اللحم يوصلكم من الفحم، ودخانه يسبقه.</p></article><article><img src="images/late-kunafa.webp" alt="" loading="lazy"><h3 data-en="Late talk">السهرة</h3><p data-en="Hot kunafa, tea, and no one in a hurry.">كنافة حارة وشاي، وما حد مستعجل.</p></article></div></section>
-<section id="sufra"><div class="card"><img class="banner" src="images/menu-grill-coffee.webp" alt="" loading="lazy"><img src="images/logo-4.webp" alt=""><h2 data-en="The house menu">قائمة البيت</h2><p data-en="Plates go in the middle. There’s plenty for everyone.">الصحون في النص، والخير يكفي الكل.</p><p class="hint" data-en="Tap the dishes you’re craving and we’ll add them to your booking.">اختاروا اللي تشتهونه، ونضيفه على حجزكم.</p><div class="cols"><div><h3 data-en="Mezze">المقبلات</h3><ul><li class="veg"><label><input type="checkbox"><b data-en="Hummus">حمص</b><span data-en="Tahini and lemon">طحينة وليمون</span><em data-en="OMR 1.400">١٫٤٠٠ ر.ع</em><i aria-hidden="true">🫓</i></label></li><li class="veg"><label><input type="checkbox"><b data-en="Mutabbal">متبّل</b><span data-en="Smoked aubergine">باذنجان مشوي</span><em data-en="OMR 1.500">١٫٥٠٠ ر.ع</em><i aria-hidden="true">🍆</i></label></li><li class="veg"><label><input type="checkbox"><b data-en="Fattoush">فتوش</b><span data-en="Greens, crisp bread">خضار وخبز مقرمش</span><em data-en="OMR 1.700">١٫٧٠٠ ر.ع</em><i aria-hidden="true">🥗</i></label></li><li class="veg"><label><input type="checkbox"><b data-en="Vine leaves">ورق عنب</b><span data-en="Rice and lemon">رز وليمون</span><em data-en="OMR 1.900">١٫٩٠٠ ر.ع</em><i aria-hidden="true">🍃</i></label></li><li class="veg"><label><input type="checkbox"><b data-en="Falafel">فلافل</b><span data-en="Crisp and hot">مقرمشة وحارة</span><em data-en="OMR 1.200">١٫٢٠٠ ر.ع</em><i aria-hidden="true">🧆</i></label></li><li class="veg"><label><input type="checkbox"><b data-en="Lentil soup">شوربة عدس</b><span data-en="Warm, with lemon">دافئة مع ليمون</span><em data-en="OMR 1.100">١٫١٠٠ ر.ع</em><i aria-hidden="true">🥣</i></label></li></ul></div><div><h3 data-en="From the grill">من على الفحم</h3><ul><li class=" star"><label><input type="checkbox" id=sigbox><b data-en="Reema’s lime lamb">لحم ريما باللومي</b><span data-en="The house dish">طبق البيت</span><em data-en="OMR 6.200">٦٫٢٠٠ ر.ع</em><i aria-hidden="true">🍖</i></label></li><li class=""><label><input type="checkbox"><b data-en="Mishkak">مشاكيك</b><span data-en="Omani skewers">على الطريقة العمانية</span><em data-en="OMR 2.800">٢٫٨٠٠ ر.ع</em><i aria-hidden="true">🍢</i></label></li><li class=""><label><input type="checkbox"><b data-en="Kebab">كباب</b><span data-en="Spiced minced meat">لحم متبّل</span><em data-en="OMR 3.900">٣٫٩٠٠ ر.ع</em><i aria-hidden="true">🥙</i></label></li><li class=""><label><input type="checkbox"><b data-en="Shish tawook">شيش طاووق</b><span data-en="Garlic chicken">دجاج بالثوم</span><em data-en="OMR 3.500">٣٫٥٠٠ ر.ع</em><i aria-hidden="true">🍗</i></label></li><li class=""><label><input type="checkbox"><b data-en="Lamb">لحم غنم</b><span data-en="Slow over coals">على نار هادئة</span><em data-en="OMR 5.800">٥٫٨٠٠ ر.ع</em><i aria-hidden="true">🥩</i></label></li><li class=""><label><input type="checkbox"><b data-en="Mixed grill">مشاوي مشكلة</b><span data-en="Good for two">تكفي لشخصين</span><em data-en="OMR 7.500">٧٫٥٠٠ ر.ع</em><i aria-hidden="true">🍽️</i></label></li></ul></div><div><h3 data-en="From the pot">من القدر</h3><ul><li class=""><label><input type="checkbox"><b data-en="Chicken majboos">مكبوس دجاج</b><span data-en="Spiced rice">رز بالبهارات</span><em data-en="OMR 3.800">٣٫٨٠٠ ر.ع</em><i aria-hidden="true">🍗</i></label></li><li class=""><label><input type="checkbox"><b data-en="Lamb majboos">مكبوس لحم</b><span data-en="Rice, tender lamb">رز ولحم طري</span><em data-en="OMR 4.900">٤٫٩٠٠ ر.ع</em><i aria-hidden="true">🍛</i></label></li><li class=""><label><input type="checkbox"><b data-en="Harees">هريس</b><span data-en="Wheat and meat">قمح ولحم</span><em data-en="OMR 2.600">٢٫٦٠٠ ر.ع</em><i aria-hidden="true">🥘</i></label></li><li class="veg"><label><input type="checkbox"><b data-en="Vegetable saloona">صالونة خضار</b><span data-en="Omani stew">مرق عماني</span><em data-en="OMR 2.200">٢٫٢٠٠ ر.ع</em><i aria-hidden="true">🍲</i></label></li></ul></div><div><h3 data-en="Sweets & drinks">حلو ومشروبات</h3><ul><li class="veg"><label><input type="checkbox"><b data-en="Kunafa">كنافة</b><span data-en="Hot, with syrup">ساخنة بالقطر</span><em data-en="OMR 2.200">٢٫٢٠٠ ر.ع</em><i aria-hidden="true">🧀</i></label></li><li class="veg"><label><input type="checkbox"><b data-en="Umm Ali">أم علي</b><span data-en="Milk and nuts">حليب ومكسرات</span><em data-en="OMR 1.900">١٫٩٠٠ ر.ع</em><i aria-hidden="true">🍮</i></label></li><li class="veg"><label><input type="checkbox"><b data-en="Luqaimat">لقيمات</b><span data-en="With date syrup">بدبس التمر</span><em data-en="OMR 1.500">١٫٥٠٠ ر.ع</em><i aria-hidden="true">🍯</i></label></li><li class="veg"><label><input type="checkbox"><b data-en="Omani coffee">قهوة عمانية</b><span data-en="With dates">مع التمر</span><em data-en="OMR 1.200">١٫٢٠٠ ر.ع</em><i aria-hidden="true">☕</i></label></li><li class="veg"><label><input type="checkbox"><b data-en="Karak">كرك</b><span data-en="Cardamom tea">شاي بالهيل</span><em data-en="OMR 0.600">٠٫٦٠٠ ر.ع</em><i aria-hidden="true">🫖</i></label></li><li class="veg"><label><input type="checkbox"><b data-en="Lemon mint">ليمون بالنعناع</b><span data-en="Iced and fresh">بارد ومنعش</span><em data-en="OMR 1.300">١٫٣٠٠ ر.ع</em><i aria-hidden="true">🍋</i></label></li></ul></div></div><a data-en="Book your table" class="btn solid" href="#reserve">احجزوا طاولتكم</a><small data-en="Prices in Omani rials, VAT included.">الأسعار بالريال العُماني وتشمل ضريبة القيمة المضافة.</small></div></section>
-<section class="green" id="gallery"><h2 data-en="From our table" style="text-align:center;margin-bottom:40px">من سفرتنا</h2><div class="gal"><img src="images/gallery-spread.webp" alt="" loading="lazy"><img src="images/gallery-long-table.webp" alt="" loading="lazy"><img src="images/gallery-mezze-plate.webp" alt="" loading="lazy"><img src="images/gallery-coffee.webp" alt="" loading="lazy"></div></section>
+<section id="sufra"><div class="card"><img class="banner" src="images/menu-grill-coffee.webp" alt="" loading="lazy"><img src="images/logo-4.webp" alt=""><h2 data-en="The house menu">قائمة البيت</h2><p data-en="Plates go in the middle. There’s plenty for everyone.">الصحون في النص، والخير يكفي الكل.</p><p class="hint" data-en="Tap the dishes you’re craving and we’ll add them to your booking.">اختاروا اللي تشتهونه، ونضيفه على حجزكم.</p><div class="cols"><div><h3 data-en="Mezze">المقبلات</h3><ul><li class="veg"><label><input type="checkbox"><b data-en="Hummus">حمص</b><span data-en="Tahini and lemon">طحينة وليمون</span><em data-en="OMR 1.400">١٫٤٠٠ ر.ع</em><i aria-hidden="true"><img src="images/dishes/hummus.svg" alt=""></i></label></li><li class="veg"><label><input type="checkbox"><b data-en="Mutabbal">متبّل</b><span data-en="Smoked aubergine">باذنجان مشوي</span><em data-en="OMR 1.500">١٫٥٠٠ ر.ع</em><i aria-hidden="true"><img src="images/dishes/mutabbal.svg" alt=""></i></label></li><li class="veg"><label><input type="checkbox"><b data-en="Fattoush">فتوش</b><span data-en="Greens, crisp bread">خضار وخبز مقرمش</span><em data-en="OMR 1.700">١٫٧٠٠ ر.ع</em><i aria-hidden="true"><img src="images/dishes/fattoush.svg" alt=""></i></label></li><li class="veg"><label><input type="checkbox"><b data-en="Vine leaves">ورق عنب</b><span data-en="Rice and lemon">رز وليمون</span><em data-en="OMR 1.900">١٫٩٠٠ ر.ع</em><i aria-hidden="true"><img src="images/dishes/vine.svg" alt=""></i></label></li><li class="veg"><label><input type="checkbox"><b data-en="Falafel">فلافل</b><span data-en="Crisp and hot">مقرمشة وحارة</span><em data-en="OMR 1.200">١٫٢٠٠ ر.ع</em><i aria-hidden="true"><img src="images/dishes/falafel.svg" alt=""></i></label></li><li class="veg"><label><input type="checkbox"><b data-en="Lentil soup">شوربة عدس</b><span data-en="Warm, with lemon">دافئة مع ليمون</span><em data-en="OMR 1.100">١٫١٠٠ ر.ع</em><i aria-hidden="true"><img src="images/dishes/lentil.svg" alt=""></i></label></li></ul></div><div><h3 data-en="From the grill">من على الفحم</h3><ul><li class=" star"><label><input type="checkbox" id=sigbox><b data-en="Reema’s lime lamb">لحم ريما باللومي</b><span data-en="The house dish">طبق البيت</span><em data-en="OMR 6.200">٦٫٢٠٠ ر.ع</em><i aria-hidden="true"><img src="images/dishes/limelamb.svg" alt=""></i></label></li><li class=""><label><input type="checkbox"><b data-en="Mishkak">مشاكيك</b><span data-en="Omani skewers">على الطريقة العمانية</span><em data-en="OMR 2.800">٢٫٨٠٠ ر.ع</em><i aria-hidden="true"><img src="images/dishes/mishkak.svg" alt=""></i></label></li><li class=""><label><input type="checkbox"><b data-en="Kebab">كباب</b><span data-en="Spiced minced meat">لحم متبّل</span><em data-en="OMR 3.900">٣٫٩٠٠ ر.ع</em><i aria-hidden="true"><img src="images/dishes/kebab.svg" alt=""></i></label></li><li class=""><label><input type="checkbox"><b data-en="Shish tawook">شيش طاووق</b><span data-en="Garlic chicken">دجاج بالثوم</span><em data-en="OMR 3.500">٣٫٥٠٠ ر.ع</em><i aria-hidden="true"><img src="images/dishes/tawook.svg" alt=""></i></label></li><li class=""><label><input type="checkbox"><b data-en="Lamb">لحم غنم</b><span data-en="Slow over coals">على نار هادئة</span><em data-en="OMR 5.800">٥٫٨٠٠ ر.ع</em><i aria-hidden="true"><img src="images/dishes/lamb.svg" alt=""></i></label></li><li class=""><label><input type="checkbox"><b data-en="Mixed grill">مشاوي مشكلة</b><span data-en="Good for two">تكفي لشخصين</span><em data-en="OMR 7.500">٧٫٥٠٠ ر.ع</em><i aria-hidden="true"><img src="images/dishes/mixed.svg" alt=""></i></label></li></ul></div><div><h3 data-en="From the pot">من القدر</h3><ul><li class=""><label><input type="checkbox"><b data-en="Chicken majboos">مكبوس دجاج</b><span data-en="Spiced rice">رز بالبهارات</span><em data-en="OMR 3.800">٣٫٨٠٠ ر.ع</em><i aria-hidden="true"><img src="images/dishes/chmajboos.svg" alt=""></i></label></li><li class=""><label><input type="checkbox"><b data-en="Lamb majboos">مكبوس لحم</b><span data-en="Rice, tender lamb">رز ولحم طري</span><em data-en="OMR 4.900">٤٫٩٠٠ ر.ع</em><i aria-hidden="true"><img src="images/dishes/lambmajboos.svg" alt=""></i></label></li><li class=""><label><input type="checkbox"><b data-en="Harees">هريس</b><span data-en="Wheat and meat">قمح ولحم</span><em data-en="OMR 2.600">٢٫٦٠٠ ر.ع</em><i aria-hidden="true"><img src="images/dishes/harees.svg" alt=""></i></label></li><li class="veg"><label><input type="checkbox"><b data-en="Vegetable saloona">صالونة خضار</b><span data-en="Omani stew">مرق عماني</span><em data-en="OMR 2.200">٢٫٢٠٠ ر.ع</em><i aria-hidden="true"><img src="images/dishes/saloona.svg" alt=""></i></label></li></ul></div><div><h3 data-en="Sweets & drinks">حلو ومشروبات</h3><ul><li class="veg"><label><input type="checkbox"><b data-en="Kunafa">كنافة</b><span data-en="Hot, with syrup">ساخنة بالقطر</span><em data-en="OMR 2.200">٢٫٢٠٠ ر.ع</em><i aria-hidden="true"><img src="images/dishes/kunafa.svg" alt=""></i></label></li><li class="veg"><label><input type="checkbox"><b data-en="Umm Ali">أم علي</b><span data-en="Milk and nuts">حليب ومكسرات</span><em data-en="OMR 1.900">١٫٩٠٠ ر.ع</em><i aria-hidden="true"><img src="images/dishes/ummali.svg" alt=""></i></label></li><li class="veg"><label><input type="checkbox"><b data-en="Luqaimat">لقيمات</b><span data-en="With date syrup">بدبس التمر</span><em data-en="OMR 1.500">١٫٥٠٠ ر.ع</em><i aria-hidden="true"><img src="images/dishes/luqaimat.svg" alt=""></i></label></li><li class="veg"><label><input type="checkbox"><b data-en="Omani coffee">قهوة عمانية</b><span data-en="With dates">مع التمر</span><em data-en="OMR 1.200">١٫٢٠٠ ر.ع</em><i aria-hidden="true"><img src="images/dishes/coffee.svg" alt=""></i></label></li><li class="veg"><label><input type="checkbox"><b data-en="Karak">كرك</b><span data-en="Cardamom tea">شاي بالهيل</span><em data-en="OMR 0.600">٠٫٦٠٠ ر.ع</em><i aria-hidden="true"><img src="images/dishes/karak.svg" alt=""></i></label></li><li class="veg"><label><input type="checkbox"><b data-en="Lemon mint">ليمون بالنعناع</b><span data-en="Iced and fresh">بارد ومنعش</span><em data-en="OMR 1.300">١٫٣٠٠ ر.ع</em><i aria-hidden="true"><img src="images/dishes/lemonmint.svg" alt=""></i></label></li></ul></div></div><a data-en="Book your table" class="btn solid" href="#reserve">احجزوا طاولتكم</a><small data-en="Prices in Omani rials, VAT included.">الأسعار بالريال العُماني وتشمل ضريبة القيمة المضافة.</small></div></section>
 <section id="reserve" class="light two"><img class="arch" src="images/reserve-baklava.webp" alt="" loading="lazy"><div><h2 data-en="Book with one WhatsApp message">احجزوا برسالة واتساب</h2><p data-en="Pick your table, then send it to us.">اختاروا الوقت اللي يناسبكم وطرّشوه لنا.</p><div class="book"><fieldset><legend data-en="How many people?">كم شخصاً؟</legend><div class="stepper"><button type="button" data-n="-1" aria-label="أقل / Fewer">−</button><output id="guests"></output><button type="button" data-n="1" aria-label="أكثر / More">+</button></div></fieldset><fieldset><legend data-en="Which day?">أي يوم؟</legend><div class="chips" id="days"></div><label class="other"><span data-en="Another date">تاريخ آخر</span><input type="date" id="date"></label></fieldset><fieldset><legend data-en="What time?">أي ساعة؟</legend><output id="clock"></output><input type="range" id="time" step="30" max="1380"></fieldset><label><span data-en="Name">الاسم</span><input id="who" autocomplete="name"></label><p id="msg" aria-live="polite"></p></div><button data-en="Send on WhatsApp" id="send" class="wa">طرّشوا الحجز واتساب</button><small data-en="Your booking is confirmed once we reply.">الحجز يتأكد بعد ما نرد عليكم.</small></div></section>
 <section id="visit" class="green two"><div class="map" id="map"><p data-en="Al Khuwair Street, Muscat">شارع الخوير، مسقط</p></div><div><h2 data-en="Find us">كيف توصلون لنا</h2><dl class="info"><div><dt data-en="Address">العنوان</dt><dd data-en="Al Khuwair Street, Muscat">شارع الخوير، مسقط</dd></div><div><dt data-en="Saturday to Thursday">السبت إلى الخميس</dt><dd data-en="12 noon – midnight">١٢ ظهراً – ١٢ ليلاً</dd></div><div><dt data-en="Friday">الجمعة</dt><dd data-en="1 pm – midnight">١ ظهراً – ١٢ ليلاً</dd></div><div><dt data-en="Parking">المواقف</dt><dd data-en="Free, out front">مجانية أمام المطعم</dd></div></dl><a data-en="Open in Google Maps" class="btn gold" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Al+Khuwair+Muscat">افتح في خرائط Google</a><div class="faq"><details><summary data-en="When do you open?">متى بتفتحون؟</summary><p data-en="Saturday 2 January 2027, from 12 noon.">السبت ٢ يناير ٢٠٢٧، من ١٢ ظهراً.</p></details><details><summary data-en="Is there family seating?">عندكم جلسات عائلية؟</summary><p data-en="Yes, a family section with private seating for up to 12.">هيه، عندنا قسم عائلي بجلسات خاصة تتسع حتى ١٢ شخصاً.</p></details><details><summary data-en="When is my booking confirmed?">متى يتأكد الحجز؟</summary><p data-en="Once we reply to you on WhatsApp.">بعد ما نرد عليكم في الواتساب.</p></details></div></div></section>
 </main>
@@ -252,7 +252,7 @@ $('#who').oninput = () => $('#msg').textContent = message();
 $('#send').onclick = () => window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(message())}`, '_blank', 'noopener');
 book();
 const seen = new Set(), io = new IntersectionObserver(es => { es.forEach(e => seen[e.isIntersecting ? 'add' : 'delete'](e.target)); $('.float').hidden = seen.size > 0; }); [$('#top'), $('#reserve'), $('footer')].forEach(e => io.observe(e));
-if (!/claude/.test(location.hostname)) $('#map').innerHTML = '<iframe title="Map" loading="lazy" src="https://maps.google.com/maps?q=Al%20Khuwair%2C%20Muscat&z=15&output=embed"></iframe>';
+if (!/claude/.test(location.hostname)) $('#map').insertAdjacentHTML('beforeend', '<iframe title="Map" loading="lazy" src="https://maps.google.com/maps?q=Al%20Khuwair%2C%20Muscat&z=15&output=embed"></iframe>');
 const tick = () => { const l = Math.max(0, new Date(OPENING) - Date.now()) / 1000; [['d', l / 86400], ['h', l / 3600 % 24], ['m', l / 60 % 60], ['s', l % 60]].forEach(([i, n]) => $('#' + i).textContent = Math.floor(n)); };
 tick(); setInterval(tick, 1000);
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -275,7 +275,7 @@ if(!calm){
  all('.count b').forEach(el=>{let old=el.textContent;new MutationObserver(()=>{if(el.textContent===old)return;old=el.textContent;el.classList.remove('tk');void el.offsetWidth;el.classList.add('tk')}).observe(el,{childList:true})});
 }
 // guided menu
-const cols=$('.cols'),groups=all('.cols>div'),icons=['🥗','🍢','🍚','🍮'];
+const cols=$('.cols'),groups=all('.cols>div'),icons=['fattoush','mishkak','chmajboos','kunafa'].map(n=>Object.assign(new Image(),{src:`images/dishes/${n}.svg`,alt:'',className:'ti'}));
 const row=c=>make('div','','',c),btn=(a,b,f,c)=>{const x=make('button',a,b,c);x.type='button';x.onclick=f;return x};
 const sets=row('sets'),tabs=row('tabs'),veg=row('tabs'),table=row('sufra'),next=btn('التالي ←','Next →',()=>{show((now+1)%4);tabs.scrollIntoView({block:'start'})},'solid next');
 let now=0;const show=n=>{now=n;groups.forEach((g,i)=>g.hidden=i!==n);[...tabs.children].forEach((t,i)=>t.setAttribute('aria-pressed',i===n))};
@@ -287,17 +287,17 @@ const v=btn('🌿 نباتي فقط','🌿 Vegetarian only',()=>{const on=cols.c
 cols.before(sets,tabs,veg);cols.after(next,table);
 const paint=()=>{groups.forEach((g,i)=>{const n=g.querySelectorAll(':checked').length,e=tabs.children[i].querySelector('.n');e.textContent=n||''});
  table.textContent='';const sel=all('.cols :checked');table.append(make('p',sel.length?'سفرتكم (اضغطوا على الصحن عشان تشلّونه)':'سفرتكم فاضية، اختاروا أول صحن',sel.length?'Your table (tap a plate to remove it)':'Your table is empty. Pick a first plate.'));
- const round=row('round');sel.forEach(x=>{const l=x.parentElement,b=btn('','',()=>{x.checked=false;cols.dispatchEvent(new Event('change',{bubbles:true}))});b.textContent=l.querySelector('i').textContent;b.setAttribute('aria-label',l.querySelector('b').textContent);b.title=l.querySelector('b').textContent;round.append(b)});table.append(round)};
+ const round=row('round');sel.forEach(x=>{const l=x.parentElement,b=btn('','',()=>{x.checked=false;cols.dispatchEvent(new Event('change',{bubbles:true}))});b.innerHTML=l.querySelector('i').innerHTML;b.setAttribute('aria-label',l.querySelector('b').textContent);b.title=l.querySelector('b').textContent;round.append(b)});table.append(round)};
 cols.addEventListener('change',paint);$('#lang').addEventListener('click',paint);show(0);paint();
 // order tray
 const tray=make('div');tray.id='tray';tray.hidden=true;
 const info=make('p'),count=make('b'),sum=make('span');info.setAttribute('aria-live','polite');info.append(count,sum);
-const clear=make('button','مسح','Clear');const go=make('button','احجزوها','Book with these','gold');tray.append(info,clear,go);document.body.append(tray);
+const clear=make('button','✕','✕');clear.id='clear';clear.ariaLabel='Clear / مسح';const go=make('button','احجزوها','Book with these','gold');tray.append(info,clear,go);document.body.append(tray);
 const away=new Set();
 const draw=()=>{const sel=all('.cols :checked'),n=sel.length,total=sel.reduce((t,i)=>t+parseFloat(i.parentElement.querySelector('em').dataset.en.replace('OMR ','')),0);
  const f=v=>v.toLocaleString(en?'en':'ar-EG',{minimumFractionDigits:3});
- count.textContent=en?`Dishes chosen: ${n}`:`الأطباق المختارة: ${n.toLocaleString('ar-EG')}`;
- sum.textContent=en?`About OMR ${f(total)} (one of each)`:`تقريباً ${f(total)} ر.ع (طبق من كل صنف)`;
+ count.textContent=en?`Dishes: ${n}`:`الأطباق المختارة: ${n.toLocaleString('ar-EG')}`;
+ sum.textContent=en?`≈ OMR ${f(total)}, one of each`:`≈ ${f(total)} ر.ع، طبق من كل صنف`;
  tray.hidden=!n||away.size>0;document.body.classList.toggle('tray',!tray.hidden)};
 cols.addEventListener('change',draw);$('#lang').addEventListener('click',draw);
 clear.onclick=()=>{all('.cols :checked').forEach(i=>i.checked=false);cols.dispatchEvent(new Event('change',{bubbles:true}))};
@@ -311,15 +311,17 @@ const perks=make('div','','','perks');[['مواقف مجانية','Free parking'
 const say=()=>document.documentElement.lang==='en';
 const el=(tag,ar,enT,cls)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(ar){e.dataset.ar=ar;e.dataset.en=enT;e.textContent=say()?enT:ar}return e};
 const facts=el('div','','','facts');[['مواقف مجانية','Free parking'],['جلسات عائلية','Family seating'],['الحجز بالواتساب','Book on WhatsApp']].forEach(f=>facts.append(el('span',...f)));$('.intro').append(facts);
-// opening-day calendar reminder
-const r=el('button','ذكّروني يوم الافتتاح','Remind me on opening day');r.id='remind';r.type='button';$('.open strong').after(r);
-r.onclick=()=>{const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Mama Reema//EN','BEGIN:VEVENT','UID:opening@mamareema','DTSTAMP:20261223T000000Z','DTSTART:20270102T080000Z','DTEND:20270102T100000Z','SUMMARY:Mama Reema opening | افتتاح ماما ريما','LOCATION:Al Khuwair, Muscat','END:VEVENT','END:VCALENDAR'].join('\r\n');
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='mama-reema.ics';a.click()};
 // time buttons instead of a slider
-const box=el('div');box.id='slots';$('#time').after(box);let key='';
-const draw=()=>{const free=slots(pick.d),k=free.join()+say();
- if(k!==key){key=k;box.textContent='';free.forEach(m=>{const b=document.createElement('button');b.type='button';b.textContent=clock(m);b.dataset.m=m;b.onclick=()=>{pick.t=m;book()};box.append(b)})}
- [...box.children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===+pick.t))};
+const box=el('div');box.id='slots';$('#time').after(box);let key='',tab,last;
+const P=[['الظهر','Lunch',0],['المغرب','Evening',1020],['الليل','Night',1200]],per=m=>P.findLastIndex(p=>m>=p[2]);
+const btn=(label,on,f)=>{const b=el('button');b.type='button';b.textContent=label;b.setAttribute('aria-pressed',on);b.onclick=f;return b};
+const draw=()=>{const free=slots(pick.d),has=[...new Set(free.map(per))];
+ if(last!==pick.t||!has.includes(tab))tab=per(last=pick.t);
+ const k=[free,say(),tab,pick.t].join();if(k===key)return;key=k;
+ const bar=el('div','','','per'),grid=el('div');
+ has.forEach(i=>bar.append(btn(P[i][say()?1:0],i===tab,()=>{tab=i;draw()})));
+ free.filter(m=>per(m)===tab).forEach(m=>grid.append(btn(clock(m),m===+pick.t,()=>{pick.t=m;book()})));
+ box.replaceChildren(bar,grid)};
 new MutationObserver(draw).observe($('#msg'),{childList:true});draw();
 })();
 </script>
@@ -361,8 +363,7 @@ summary{min-height:52px;display:flex;align-items:center;justify-content:space-be
 .cols li.star{grid-column:1/-1!important}.cols{touch-action:pan-y}
 #reserve{padding-inline:10px}#reserve>div{padding:22px 16px}
 #reserve .wa{position:sticky;bottom:calc(var(--bar) + 10px);z-index:6;min-height:56px;box-shadow:0 10px 26px #0004}
-#slots{scrollbar-width:none;scroll-snap-type:x proximity;mask-image:linear-gradient(90deg,#0000,#000 24px,#000 calc(100% - 24px),#0000)}
-#slots button{min-height:44px;scroll-snap-align:center}.stepper{justify-content:center}
+.stepper{justify-content:center}
 #tray{padding:10px 12px;gap:8px}#tray span{font-size:.85rem}#tray button{min-height:44px}
 }
 @media(hover:none){.night article:hover,.night article:hover img{translate:none;scale:1}}
@@ -374,16 +375,10 @@ a('img').forEach(i=>i.decoding='async');
 const n=q('.night');if(n){const d=document.createElement('div');d.className='dots';d.setAttribute('aria-hidden','true');const c=[...n.children];d.innerHTML=c.map(()=>'<i></i>').join('');n.after(d);
 const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)[...d.children].forEach((x,i)=>x.classList.toggle('on',c[i]===e.target))}),{root:n,threshold:.7});c.forEach(x=>o.observe(x))}
 q('.next')?.addEventListener('click',()=>q('.cols').scrollIntoView());
-const lb=document.createElement('dialog');lb.className='lb';lb.innerHTML='<img alt="">';document.body.append(lb);lb.onclick=()=>lb.close();
-a('.gal img').forEach(i=>{i.tabIndex=0;i.role='button';i.ariaLabel='Enlarge photo';const open=()=>{lb.firstChild.src=i.src;lb.showModal()};i.onclick=open;i.onkeydown=e=>{if(e.key==='Enter')open()}});
 })();
 </script>
 <script>
 (()=>{
-// keep the chosen time centred
-const box=$('#slots'),centre=smooth=>{const b=box.querySelector('[aria-pressed=true]');if(!b)return;const r=b.getBoundingClientRect(),p=box.getBoundingClientRect();box.scrollBy({left:r.left+r.width/2-p.left-p.width/2,behavior:smooth?'smooth':'instant'})};
-new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){centre();o.disconnect()}}).observe(box);
-box.addEventListener('click',()=>centre(true));
 // swipe between menu categories
 const cols=$('.cols'),tabs=$('.sets+.tabs');let x,y;
 cols.addEventListener('touchstart',e=>({clientX:x,clientY:y}=e.touches[0]),{passive:true});
@@ -393,5 +388,113 @@ if(n){n.click();tabs.scrollTo({left:tabs.scrollLeft+n.getBoundingClientRect().le
 // light haptic tap (Android)
 addEventListener('click',e=>e.target.closest('button,.chips label,.cols label')&&navigator.vibrate?.(8));
 })();
-</script></body>
+</script><style>
+.sufra .round:empty{display:none}
+@media(max-width:700px){[dir=ltr] .hero h1{font-size:2.7rem}[dir=ltr] .hero p{font-size:1.1rem}}
+#map{cursor:pointer}
+#tray span{display:block;font-size:.85rem}#tray #clear{flex:none;width:44px;padding:0}
+.foot a:not(.btn){display:inline-block;padding:8px 0}
+input[type=date]{-webkit-appearance:none;appearance:none;min-width:150px;text-align:start}
+button,.btn{min-height:44px;-webkit-user-select:none;user-select:none}
+@media(hover:none){button:hover,.btn:hover,.cols li label:hover{translate:none}.gold:hover,.wa:hover{box-shadow:none}}
+@media(max-width:700px){
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#0b2115;z-index:19}
+header nav a:after{display:none}header button{min-height:44px}
+header>a{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;font-size:1.15rem;color:#e0bd72}
+header>a:after{content:"ماما ريما"}[dir=ltr] header>a:after{content:"Mama Reema"}
+.sets+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;overflow:visible;max-width:none}
+.sets+.tabs button{position:relative;flex-direction:column;justify-content:center;gap:0;min-width:0;min-height:60px;padding:6px 2px;border-radius:16px;font-size:.78rem;line-height:1.35;white-space:normal}
+.tabs .n:not(:empty){position:absolute;top:-6px;inset-inline-end:-2px}
+.map iframe{pointer-events:none}
+.lb[open]::after{content:"✕";position:fixed;top:calc(16px + env(safe-area-inset-top,0px));right:16px;width:44px;height:44px;border-radius:50%;background:#fff2;color:#fff;display:grid;place-items:center}
+}
+@media(max-width:700px) and (max-height:740px){.hero{gap:18px}.hero h1{font-size:2.7rem}.hero p{font-size:1.1rem;margin-bottom:16px}.facts{display:none}.open{gap:8px;padding-top:12px}.open .count b{font-size:1.3rem}}
+</style>
+<script>
+(()=>{
+$('#map').onclick=()=>$('#visit .btn').click();
+// after opening: replace the countdown
+if(Date.now()>=new Date(OPENING)){const t=$('.open strong');Object.assign(t.dataset,{ar:'فاتحين الحين، حيّاكم',en:'We’re open. Come in!'});t.textContent=txt(t);$('.open .count').hidden=true}
+})();
+</script>
+<style>
+@media(min-width:861px){
+.intro{max-width:820px}[dir=ltr] .hero h1{font-size:clamp(3rem,5.4vw,5rem)}.hero{padding-top:40px}.facts{font-size:1.05rem}.open .count b{font-size:2.2rem}
+#story h2{font-size:clamp(2.4rem,3.6vw,3.6rem)}#story .lead{font-size:1.45rem}#story .arch{width:100%;max-width:500px}
+.card{max-width:1040px;padding:40px 48px}.card>img.banner{height:260px}
+.sets+.tabs{display:flex;flex-wrap:nowrap;max-width:none}
+.cols ul{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+#reserve>.arch{margin:0;align-self:start;position:sticky;top:96px;height:min(680px,calc(100vh - 120px));min-height:0;contain:none}
+.gal img{transition:scale .4s,filter .4s}.gal img:hover{scale:1.03;filter:brightness(1.08)}
+.lb[open]::after{content:"✕";position:fixed;top:24px;right:24px;width:44px;height:44px;border-radius:50%;background:#fff2;color:#fff;display:grid;place-items:center}
+}
+</style>
+<style>
+.evening{overflow:hidden}
+.sig{position:relative;isolation:isolate;overflow:hidden;max-width:980px!important;min-height:420px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;color:#f4f1e8!important;background:#0b2115!important}
+.sig h3{color:#e8c778!important;font-size:clamp(1.8rem,4vw,2.8rem)}
+.sig>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;animation:drift 12s ease-in-out infinite alternate}@keyframes drift{to{scale:1.15}}
+.sig:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0000 25%,#0b2115ee 75%)}
+.smoke{position:absolute;bottom:20%;width:120px;height:120px;border-radius:50%;background:radial-gradient(#fff3,#0000 70%);z-index:-1;pointer-events:none;opacity:0;animation:smoke 9s ease-out infinite}
+@keyframes smoke{20%{opacity:.7}to{translate:40px -320px;scale:2.6;opacity:0}}
+.sufra .round{width:min(400px,100%)!important;box-shadow:0 30px 50px -20px #0006,inset 0 0 40px #8a6b2f55;transition:scale .4s var(--e)}
+.sufra .round button{width:64px!important;height:64px!important;font-size:2rem!important;box-shadow:0 6px 12px #0003;animation:none!important}
+.sufra .round button:hover{rotate:12deg}
+.fly{position:fixed;z-index:30;left:0;top:0;font-size:2.4rem;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.smoke{display:none}}
+</style>
+<script>
+(()=>{
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// lamb spotlight with smoke
+const sig=$('.sig'),pic=new Image();pic.src='images/grill-platter.webp';pic.alt='';pic.loading='lazy';sig.prepend(pic);
+const puff=(box,left)=>left.forEach((l,i)=>{const s=document.createElement('i');s.className='smoke';s.style.cssText=`left:${l}%;animation-delay:${i*2.2}s`;box.append(s)});
+puff(sig,[15,45,70,30]);puff($('.hero'),[55,70,40]);
+// chosen dishes fly to the table (or the tray when the table is off screen)
+const cols=$('.cols');
+cols.addEventListener('change',e=>{
+ if(calm)return;
+ const picks=e.target.checked?[e.target]:e.target===cols?all('.cols :checked'):[];
+ picks.filter(x=>x.parentElement.offsetParent).concat(e.target===cols?picks.filter(x=>!x.parentElement.offsetParent):[]).slice(0,8).forEach((x,n)=>{
+  const icon=x.parentElement.querySelector('i'),name=x.parentElement.querySelector('b').textContent;
+  let from=icon.getBoundingClientRect();if(!from.width)from=$('.sets').getBoundingClientRect();
+  const plate=all('.round button').find(b=>b.title===name),r=plate?.getBoundingClientRect();
+  const seen=r&&r.top<innerHeight-90&&r.bottom>0,goal=seen?r:($('#tray').hidden?$('.round'):$('#tray')).getBoundingClientRect();
+  const f=document.createElement('span');f.className='fly';f.innerHTML=icon.innerHTML;document.body.append(f);
+  const at=(b,s)=>`translate(${b.left+b.width/2-20}px,${b.top+b.height/2-28}px) scale(${s})`;
+  const mid={left:(from.left+goal.left)/2,top:Math.min(from.top,goal.top)-90,width:goal.width,height:0};
+  if(seen)plate.style.visibility='hidden';
+  f.animate([{transform:at(from,1)},{transform:at(mid,1.6),offset:.5},{transform:at(goal,seen?.85:.5)}],{duration:750,delay:n*90,easing:'ease-in-out',fill:'backwards'}).finished.then(()=>{
+   f.remove();if(seen){plate.style.visibility='';plate.animate([{scale:1.4},{scale:1}],300)}
+   else $('#tray').animate([{scale:1},{scale:1.06},{scale:1}],300);
+  });
+ });
+});
+})();
+</script>
+<script>
+// parallax: photos move inside their frames, hero layers separate on scroll
+document.querySelector("#story").style.overflow="clip";document.querySelector(".card").style.overflow="clip";
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)(()=>{
+const hero=$('.hero'),bg=$('.hero .bg'),intro=$('.hero .intro'),S=1.16;
+const imgs=all('#story .arch,.night img,.card>img.banner'),sig=$('.sig>img');
+// -1 as the element enters from below, 1 as it leaves at the top
+const at=el=>{const r=el.parentElement.getBoundingClientRect(),own=el===sig?r:el.getBoundingClientRect();return Math.max(-1,Math.min(1,(innerHeight/2-own.top-own.height/2)/((innerHeight+own.height)/2)))};
+let raf=0;const run=()=>{raf=0;const y=scrollY;
+ if(y<hero.offsetHeight){bg.style.translate=`0 ${y*.3}px`;intro.style.translate=`0 ${y*-.12}px`;intro.style.opacity=1-Math.max(0,y/hero.offsetHeight-.25)*1.4}
+ imgs.forEach(i=>{const h=i.offsetHeight,w=i.offsetWidth;if(!h)return;const d=at(i)*h*(S-1)/2,x=w/2*(1-1/S);
+  i.style.transform=`translateY(${d}px) scale(${S})`;
+  i.style.clipPath=`inset(${h/2-(h/2+d)/S}px ${x}px ${h/2-(h/2-d)/S}px ${x}px round ${parseFloat(getComputedStyle(i).borderTopLeftRadius)/S}px)`});
+ sig.style.transform=`translateY(${at(sig)*30}px) scale(1.15)`};
+const queue=()=>raf||=requestAnimationFrame(run);
+addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);$('#lang').addEventListener('click',queue);queue();
+})();
+</script>
+<style>
+.cols li i{background:none!important;box-shadow:none!important;width:92px!important;height:92px!important;transition:rotate .4s,scale .4s}.cols li i img{width:100%;height:100%}
+.cols li label{grid-template-columns:92px 1fr 30px!important}.cols li label:hover i,.cols li :checked~i{rotate:12deg;scale:1.08}
+@media(max-width:700px){.cols li label{grid-template-columns:1fr!important}.cols li i{width:100px!important;height:100px!important}}
+.ti{width:28px;height:28px}.sufra .round button{background:none!important;box-shadow:none!important}.sufra .round button img,.fly img{width:100%;height:100%}.fly{width:56px;height:56px}
+</style>
+</body>
 </html>
