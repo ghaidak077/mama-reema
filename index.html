@@ -201,18 +201,23 @@ body.tray .float{display:none}
 const d=window.DATA;if(!d)return;
 const set=(e,ar,en)=>{e.textContent=ar;e.dataset.en=en};
 document.querySelectorAll('.cols>div').forEach((g,n)=>{const s=d.sections[n],ul=g.querySelector('ul'),old=[...ul.children],tpl=old[0];
-ul.replaceChildren(...s.items.filter(i=>!i.off).map(i=>{const li=(old.find(l=>l.querySelector('b').textContent===i.ar)||tpl).cloneNode(true);
-set(li.querySelector('b'),i.ar,i.en);const pic=li.querySelector('img');if(i.img){pic.src=i.img;pic.style.cssText='width:100%;height:100%;object-fit:cover;border-radius:50%'}else if(!old.some(l=>l.querySelector('b').dataset.ar===i.ar||l.querySelector('b').textContent===i.ar))pic.src='images/logo-4.webp';set(li.querySelector('span'),i.dar,i.den);
+ul.replaceChildren(...s.items.filter(i=>!i.off).map(i=>{const m=old.find(l=>l.querySelector('b').textContent===i.ar),li=(m||tpl).cloneNode(true);if(!m){li.classList.remove('star');li.querySelector('input').removeAttribute('id')}li.classList.toggle('veg',i.veg??!!m?.classList.contains('veg'));
+set(li.querySelector('b'),i.ar,i.en);const pic=li.querySelector('img');if(i.img){pic.src=i.img;pic.style.cssText='width:100%;height:100%;object-fit:cover;border-radius:50%'}else if(i.icon)pic.src=i.icon;else if(!old.some(l=>l.querySelector('b').dataset.ar===i.ar||l.querySelector('b').textContent===i.ar))pic.src='images/logo-4.webp';set(li.querySelector('span'),i.dar,i.den);
 set(li.querySelector('em'),i.p.toLocaleString('ar-EG',{minimumFractionDigits:3})+' ر.ع','OMR '+i.p.toFixed(3));return li}))});
+if(!document.getElementById('sigbox'))document.getElementById('addsig').closest('section').hidden=true;
 const t=(v,l)=>new Date('2000-01-01T'+v+'Z').toLocaleTimeString(l,{hour:'numeric',minute:'2-digit',timeZone:'UTC'});
-const dd=document.querySelectorAll('.info dd');[d.wk,d.fri].forEach((h,n)=>set(dd[n+1],t(h[0],'ar-EG')+' – '+t(h[1],'ar-EG'),t(h[0],'en-GB')+' – '+t(h[1],'en-GB')));
-const f=document.querySelectorAll('.foot>div:nth-child(3) p');set(f[0],'يومياً '+dd[1].textContent,'Daily '+dd[1].dataset.en);set(f[1],'الجمعة '+dd[2].textContent,'Friday '+dd[2].dataset.en);
+const week=(d?.week || [0, 1, 2, 3, 4, 5, 6].map(n => { const [o, c] = (n === 5 ? d?.fri : d?.wk) || (n === 5 ? ['13:00', '00:00'] : ['12:00', '00:00']); return { o, c, off: false }; }));
+const list=(names,l,closed)=>[6,0,1,2,3,4,5].map(n=>{const h=week[n];return names[n]+': '+(h.off?closed:t(h.o,l)+' – '+t(h.c,l))}).join('\n');
+const ar=list(['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],'ar-EG','مغلق'),eng=list(['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],'en-GB','Closed');
+const dt=document.querySelectorAll('.info dt'),dd=document.querySelectorAll('.info dd'),f=document.querySelectorAll('.foot>div:nth-child(3) p');
+set(dt[1],'أوقات العمل','Opening hours');dd[2].parentElement.hidden=true;
+[dd[1],f[0]].forEach(e=>{set(e,ar,eng);e.style.whiteSpace='pre-line'});f[1].hidden=true;
 const day=l=>new Date(d.opening+'+04:00').toLocaleString(l,{weekday:'long',day:'numeric',month:'long',hour:'numeric',timeZone:'Asia/Muscat'});
 set(document.querySelector('.open strong'),'نفتح '+day('ar-EG'),'Opening '+day('en-GB'));
 const p=d.promo,now=new Date(Date.now()+144e5).toISOString().slice(0,10);
-if(p.on&&(!p.frm||p.frm<=now)&&(!p.to||p.to>=now)){const box=document.createElement('section');box.style.textAlign='center';
+if(p.on&&(p.ar||p.img)&&(!p.frm||p.frm<=now)&&(!p.to||p.to>=now)){const box=document.createElement('section');box.style.textAlign='center';
 if(p.img)box.append(Object.assign(new Image(),{src:p.img,alt:'',style:'max-width:100%;border-radius:16px'}));
-const h=document.createElement('h2');set(h,p.ar,p.en);box.append(h);document.getElementById('top').after(box)}
+const h=document.createElement('h2');set(h,p.ar||p.en,p.en||p.ar);box.append(h);document.getElementById('top').after(box)}
 })();
 </script>
 <dialog id="chat" aria-label="Chat">
@@ -248,7 +253,7 @@ form.onsubmit = async e => {
 })();
 </script>
 <script>
-const PHONE = window.DATA?.phone || '601160991655'; // temporary test number: replace with the restaurant's before launch
+const PHONE = String(window.DATA?.phone || '601160991655').replace(/\D/g, '').replace(/^00/, ''); // temporary test number: replace with the restaurant's before launch
 const OPENING = (window.DATA?.opening || '2027-01-02T12:00') + ':00+04:00';
 const VIDEO = '';  // e.g. 'hero.mp4'
 const $ = s => document.querySelector(s), all = s => [...document.querySelectorAll(s)];
@@ -263,14 +268,15 @@ $('#lang').onclick = () => {
 };
 
 // Booking: Muscat time (UTC+4), last booking 11 pm
-const DAY = 864e5, mins = v => +v.slice(0, 2) * 60 + +v.slice(3), hours = d => (new Date(d).getUTCDay() === 5 ? window.DATA?.fri || ['13:00', '00:00'] : window.DATA?.wk || ['12:00', '00:00']), last = d => (mins(hours(d)[1]) || 1440) - 60, muscat = () => new Date(Date.now() + 144e5).toISOString();
+const DAY = 864e5, mins = v => +v.slice(0, 2) * 60 + +v.slice(3), WEEK = (d => (d?.week || [0, 1, 2, 3, 4, 5, 6].map(n => { const [o, c] = (n === 5 ? d?.fri : d?.wk) || (n === 5 ? ['13:00', '00:00'] : ['12:00', '00:00']); return { o, c, off: false }; })))(window.DATA), hours = d => WEEK[new Date(d).getUTCDay()], last = d => { const h = hours(d), c = mins(h.c); return Math.min(1439, (c <= mins(h.o) ? c + 1440 : c) - 60); }, nextDay = d => new Date(+new Date(d) + DAY).toISOString().slice(0, 10), muscat = () => new Date(Date.now() + 144e5).toISOString();
 const slots = d => {
   const now = muscat(), min = d === now.slice(0, 10) ? +now.slice(11, 13) * 60 + +now.slice(14, 16) + 60 : 0;
-  const open = mins(hours(d)[0]);
+  if (hours(d).off) return [];
+  const open = mins(hours(d).o);
   return Array.from({ length: Math.floor((last(d) - open) / 30) + 1 }, (_, i) => open + i * 30).filter(m => m >= min);
 };
 let first = [OPENING.slice(0, 10), muscat().slice(0, 10)].sort()[1];
-if (!slots(first).length) first = new Date(+new Date(first) + DAY).toISOString().slice(0, 10);
+for (let n = 0; n < 14 && !slots(first).length; n++) first = nextDay(first);
 const pick = { g: '4', d: first, t: 1200 };
 const fmt = (d, o) => new Intl.DateTimeFormat(en ? 'en-GB' : 'ar-EG', { timeZone: 'UTC', ...o }).format(new Date(d));
 const hm = m => `${String(m / 60 | 0).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
@@ -287,7 +293,7 @@ const book = () => {
   const min = free[0], max = last(pick.d);
   pick.t = Math.min(max, Math.max(min, pick.t));
   $('#guests').textContent = (+pick.g).toLocaleString(en ? 'en' : 'ar-EG') + (pick.g == 12 ? '+' : '');
-  chips('#days', 'd', [0, 1, 2].map(i => new Date(+new Date(first) + i * DAY).toISOString().slice(0, 10)).map(d => [d, fmt(d, { weekday: 'short', day: 'numeric', month: 'short' })]));
+  chips('#days', 'd', Array.from({ length: 21 }, (_, i) => new Date(+new Date(first) + i * DAY).toISOString().slice(0, 10)).filter(x => slots(x).length).slice(0, 3).map(d => [d, fmt(d, { weekday: 'short', day: 'numeric', month: 'short' })]));
   if (document.activeElement !== $('#time')) $('#time').value = hm(pick.t);
   Object.assign($('#time'), { min: hm(min), max: hm(max) });
   $('#hrs').textContent = en ? `Any time from ${clock(min)} to ${clock(max)}` : `أي وقت من ${clock(min)} إلى ${clock(max)}`;
@@ -310,8 +316,7 @@ $('.cols').onchange = () => {
   $('.float').dataset.count = n ? ` (${n.toLocaleString(en ? 'en' : 'ar-EG')})` : '';
   $('#msg').textContent = message(); $('#picked').textContent = long();
 };
-$('#who').oninput = () => $('#msg').textContent = message(); $('#picked').textContent = long();
-$('#who').oninput = e => e.target.setCustomValidity('');
+$('#who').oninput = e => { e.target.setCustomValidity(''); $('#msg').textContent = message(); };
 $('#send').onclick = () => { const w = $('#who'); w.setCustomValidity(w.value.trim() ? '' : en ? 'Please write your name' : 'اكتبوا اسمكم من فضلكم'); if (w.reportValidity()) window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(message())}`, '_blank', 'noopener'); };
 book();
 const seen = new Set(), io = new IntersectionObserver(es => { es.forEach(e => seen[e.isIntersecting ? 'add' : 'delete'](e.target)); $('.float').hidden = seen.size > 0; }); [$('#top'), $('#reserve'), $('footer')].forEach(e => io.observe(e));
@@ -341,8 +346,9 @@ if(!calm){
 const cols=$('.cols'),groups=all('.cols>div'),icons=['fattoush','mishkak','chmajboos','kunafa'].map(n=>Object.assign(new Image(),{src:`images/dishes/${n}.svg`,alt:'',className:'ti'}));
 const row=c=>make('div','','',c),btn=(a,b,f,c)=>{const x=make('button',a,b,c);x.type='button';x.onclick=f;return x};
 const sets=row('sets'),tabs=row('tabs'),veg=row('tabs'),table=row('sufra'),next=btn('التالي ←','Next →',()=>{show((now+1)%4);tabs.scrollIntoView({block:'start'})},'solid next');
-let now=0;const show=n=>{now=n;groups.forEach((g,i)=>g.hidden=i!==n);[...tabs.children].forEach((t,i)=>t.setAttribute('aria-pressed',i===n))};
+let now=0;const show=n=>{now=n;groups.forEach((g,i)=>g.hidden=n>=0&&i!==n);cols.classList.toggle('showall',n<0);next.hidden=n<0;[...tabs.children].forEach((t,i)=>t.setAttribute('aria-pressed',i===(n<0?groups.length:n)))};
 groups.forEach((g,i)=>{const h=g.querySelector('h3'),t=btn(h.dataset.ar,h.dataset.en,()=>show(i));const w=make('span',h.dataset.ar,h.dataset.en);delete t.dataset.ar;delete t.dataset.en;t.textContent='';t.append(icons[i],w,make('em','','','n'));tabs.append(t)});
+const every=btn('الكل','All',()=>show(-1));every.style.order=-1;tabs.append(every);
 const pickSet=names=>{all('.cols input').forEach(x=>x.checked=names.includes(x.parentElement.querySelector('b').dataset.en));cols.dispatchEvent(new Event('change',{bubbles:true}))};
 sets.append(make('p','محتارين؟ كم شخص أنتم؟','Not sure? How many of you?'));
 [['٢','2',['Hummus','Mishkak','Kunafa','Karak']],['٤','4',['Hummus','Fattoush','Mixed grill','Kunafa','Omani coffee']],['عائلة','Family',['Hummus','Mutabbal','Fattoush','Reema’s lime lamb','Mixed grill','Chicken majboos','Luqaimat','Omani coffee']]].forEach(x=>sets.append(btn(x[0],x[1],()=>pickSet(x[2]))));
@@ -377,7 +383,7 @@ const facts=el('div','','','facts');[['مواقف مجانية','Free parking'],
 })();
 </script>
 <script>
-$('#addsig').onclick=()=>{const c=$('#sigbox');c.checked=true;c.dispatchEvent(new Event('change',{bubbles:true}));$('#reserve').scrollIntoView()};
+$('#addsig').onclick=()=>{const c=$('#sigbox');if(!c)return;c.checked=true;c.dispatchEvent(new Event('change',{bubbles:true}));$('#reserve').scrollIntoView()};
 </script>
 <style id="mobile">
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}a,button,label,summary,input{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
@@ -434,7 +440,7 @@ q('.next')?.addEventListener('click',()=>q('.cols').scrollIntoView());
 const cols=$('.cols'),tabs=$('.sets+.tabs');let x,y;
 cols.addEventListener('touchstart',e=>({clientX:x,clientY:y}=e.touches[0]),{passive:true});
 cols.addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-x;if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(t.clientY-y)*1.5)return;
-const b=[...tabs.children],i=b.findIndex(v=>v.ariaPressed==='true'),n=b[i+((dx>0)===(document.dir==='rtl')?1:-1)];
+const b=[...tabs.children],i=b.findIndex(v=>v.ariaPressed==='true'),n=i<4&&b.slice(0,4)[i+((dx>0)===(document.dir==='rtl')?1:-1)];
 if(n){n.click();tabs.scrollTo({left:tabs.scrollLeft+n.getBoundingClientRect().left-tabs.getBoundingClientRect().left-14,behavior:'smooth'})}},{passive:true});
 // light haptic tap (Android)
 addEventListener('click',e=>e.target.closest('button,.chips label,.cols label')&&navigator.vibrate?.(8));
@@ -552,6 +558,8 @@ addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue)
 @media(max-width:860px){.night{margin-inline:calc(-1*var(--x));padding-inline:var(--x);scroll-padding-inline:var(--x);overflow-y:hidden}.night article.rv{opacity:1;translate:none}}
 
 /* polish */
+@media(max-width:700px){.sets+.tabs{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto}.sets+.tabs button{flex:1 0 66px!important;min-width:0}}
+.cols.showall>div{grid-column:1/-1}.cols.showall h3{display:block!important;margin:20px 0 12px;text-align:center;font-size:1.4rem}.next[hidden]{display:none!important}
 :where(img){height:auto}
 h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 :focus-visible{outline:2px solid var(--au);outline-offset:3px}
