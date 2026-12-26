@@ -225,7 +225,7 @@ const h=document.createElement('h2');set(h,p.ar||p.en,p.en||p.ar);box.append(h);
 </script>
 <dialog id="chat" aria-label="Chat" tabindex="-1">
 <div class="top"><i><img src="images/logo-4.webp" alt=""></i><div><b data-en="Mama Reema">ماما ريما</b><small data-en="AI assistant, replies instantly">مساعد ذكي، يرد فوراً</small></div><button type="button" data-close aria-label="إغلاق / Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-<div class="log" aria-live="polite"><p dir="auto" data-en="Welcome! Ask about the menu, hours or booking.">حيّاكم! اسألوا عن القائمة أو الأوقات أو الحجز.</p></div>
+<div class="log" aria-live="polite"><p dir="auto" data-en="Welcome! Tap a button below or type your question.">حيّاكم! اختاروا من الأزرار تحت، أو اكتبوا سؤالكم.</p></div>
 <div class="picks" hidden><span aria-live="polite"></span><button type="button"></button></div>
 <div class="quick"></div>
 <form><input required maxlength="500" dir="auto" autocomplete="off" aria-label="سؤالكم / Your question"><button aria-label="إرسال / Send"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></form>
@@ -282,16 +282,23 @@ bar.lastChild.onclick = () => { box.close(); $('#reserve').scrollIntoView(); };
 
 const chip = (label, run) => el('button', { type: 'button', textContent: label, onclick: () => { if (!form.busy) run(label); } });
 const ask = text => { input.value = text; form.requestSubmit(); };
-// menu sections answer instantly from the page, no AI call
-const chips = () => {
-  const en = isEn();
-  quick.replaceChildren(
+// four clear choices; "Menu" opens the sections, which answer instantly without AI
+const chips = (menu = false) => {
+  const en = isEn(), t = (ar, e) => en ? e : ar;
+  quick.classList.toggle('menu', menu);
+  quick.replaceChildren(...(menu ? [
     ...[...document.querySelectorAll('.cols>div')].map(g => chip(g.querySelector('h3').textContent, label => {
-      const list = [...g.querySelectorAll('li')], p = (show(label, 'me'), show(en ? 'Here you go:' : 'تفضلوا:')), c = cards(list);
-      p.after(c); sync(); p.scrollIntoView();
+      const list = [...g.querySelectorAll('li')], q = show(label, 'me'), p = show(t('تفضلوا، واضغطوا + لإضافة الطبق للحجز.', 'Tap + to add a dish to your booking.')), c = cards(list);
+      p.after(c); sync(); chips(); q.scrollIntoView({ behavior: 'smooth' });
       messages.push({ role: 'user', content: label }, { role: 'assistant', content: list.map(name).join(', ') });
     })),
-    ...(en ? ['When are you open?', 'How do I book?', 'Is there parking?'] : ['متى تفتحون؟', 'كيف أحجز؟', 'فيه مواقف؟']).map(q => chip(q, ask)));
+    chip(t('رجوع', 'Back'), () => chips())
+  ] : [
+    chip(t('القائمة', 'Menu'), () => chips(true)),
+    chip(t('الأوقات', 'Hours'), () => ask(t('متى تفتحون؟', 'When are you open?'))),
+    chip(t('الموقع', 'Location'), () => ask(t('وين موقعكم؟', 'Where is your location?'))),
+    chip(t('احجزوا', 'Book'), () => { box.close(); $('#reserve').scrollIntoView(); })
+  ]));
 };
 box.querySelector('[data-close]').onclick = () => box.close();
 form.onsubmit = async e => {
@@ -301,7 +308,7 @@ form.onsubmit = async e => {
   form.busy = true; input.value = ''; show(content, 'me'); messages.push({ role: 'user', content });
   const p = show('', 'typing');
   try {
-    const res = await fetch(CHAT || 'about:invalid', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages }) });
+    const res = await fetch(CHAT || 'about:invalid', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages }), signal: AbortSignal.timeout(15000) });
     const { reply } = await res.json();
     p.textContent = reply;
     if (res.ok) messages.push({ role: 'assistant', content: reply });
@@ -759,6 +766,11 @@ header>div{justify-self:end;gap:10px!important}
 header #ask,header .navbook,header #lang{margin:0!important;height:44px;min-height:44px;border-radius:99px;white-space:nowrap}header #lang{order:7}header #ask{order:8;border-color:#c9a25466}header .navbook{order:9;padding:0 22px}
 }
 @media(min-width:701px) and (max-width:1020px){header{gap:8px;padding-inline:12px}header>a:after{display:none!important}header nav a{padding:0 10px}header #ask{padding:0 12px}header #ask span{display:none}}
+</style>
+<style>
+#chat .quick{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;overflow:visible;padding:8px 12px}
+#chat .quick.menu{grid-template-columns:repeat(2,1fr)}#chat .quick.menu button:last-child{grid-column:1/-1;border-style:dashed}
+#chat .quick button{min-width:0;padding:6px 4px;font-size:.95rem}
 </style>
 </body></html>
 <style id="polish">
