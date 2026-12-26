@@ -645,5 +645,19 @@ header #lang{order:9}
 @media(min-width:701px) and (max-height:900px){.hero h1{font-size:4.2rem!important}.hero p{margin-block:8px}.open{padding-top:12px}}
 </style>
 <script>$('.wanum .num').textContent = '+' + PHONE;</script>
+<style>
+/* mobile polish: tab bar, sheet, touch */
+@media(max-width:700px){
+header nav{background:#0b2115d9!important;backdrop-filter:blur(20px) saturate(1.6);-webkit-backdrop-filter:blur(20px) saturate(1.6);border-top-width:.5px!important}
+header nav a{display:flex!important;flex-direction:column;justify-content:center;align-items:center;gap:3px;min-height:52px;font-size:.75rem;line-height:1.2}
+header nav a[href="#reserve"]:before{width:22px;height:22px}
+header nav a[href="#story"]:before{content:"";width:22px;height:22px;background:currentColor;mask:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6C10 4 6 4 3 5v14c3-1 7-1 9 1 2-2 6-2 9-1V5c-3-1-7-1-9 1zM12 6v14"/></svg>') center/contain no-repeat}
+header nav a[href="#sufra"]:before{content:"";width:22px;height:22px;background:currentColor;mask:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v7a3 3 0 0 0 6 0V3M7 3v18M17 21V3c-2 1-3 4-3 8h3"/></svg>') center/contain no-repeat}
+header nav a[href="#visit"]:before{content:"";width:22px;height:22px;background:currentColor;mask:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11zM12 8a2 2 0 1 0 0 4 2 2 0 0 0 0-4"/></svg>') center/contain no-repeat}
+.btn,#send,.chips span{border-radius:14px!important}button:active,.btn:active,header nav a:active{scale:.96;opacity:.85}
+#chat .top{position:relative;padding-top:22px}#chat .top:before{content:"";position:absolute;top:8px;left:50%;translate:-50%;width:36px;height:5px;border-radius:9px;background:#fff5}
+#chat form{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}#chat .quick{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#chat .quick button{flex:none;min-height:44px}
+}
+</style>
 </body>
 </html>
