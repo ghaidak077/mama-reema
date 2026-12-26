@@ -223,6 +223,16 @@ if(p.img)box.append(Object.assign(new Image(),{src:p.img,alt:'',style:'max-width
 const h=document.createElement('h2');set(h,p.ar||p.en,p.en||p.ar);box.append(h);document.getElementById('top').after(box)}
 })();
 </script>
+<script>
+// drinks get their own menu section (the data keeps them with sweets)
+(()=>{
+const g=[...document.querySelectorAll('.cols>div')].find(g=>/drinks/i.test(g.querySelector('h3').dataset.en));if(!g)return;
+const drinks=g.cloneNode(true),is=l=>/coffee|karak|tea|mint|juice|water|drink/i.test(l.querySelector('b').dataset.en);
+[...g.querySelectorAll('li')].filter(is).forEach(l=>l.remove());[...drinks.querySelectorAll('li')].filter(l=>!is(l)).forEach(l=>l.remove());
+const name=(d,ar,en)=>{const h=d.querySelector('h3');h.textContent=ar;h.dataset.en=en};
+name(g,'الحلويات','Sweets');name(drinks,'المشروبات','Drinks');g.after(drinks);
+})();
+</script>
 <dialog id="chat" aria-label="Chat" tabindex="-1">
 <div class="top"><i><img src="images/logo-4.webp" alt=""></i><div><b data-en="Mama Reema">ماما ريما</b><small data-en="AI assistant, replies instantly">مساعد ذكي، يرد فوراً</small></div><button type="button" data-close aria-label="إغلاق / Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div class="log" aria-live="polite"><p dir="auto" data-en="Welcome! Tap a button below or type your question.">حيّاكم! اختاروا من الأزرار تحت، أو اكتبوا سؤالكم.</p></div>
@@ -425,7 +435,7 @@ if(!calm){
  all('.count b').forEach(el=>{let old=el.textContent;new MutationObserver(()=>{if(el.textContent===old)return;old=el.textContent;el.classList.remove('tk');void el.offsetWidth;el.classList.add('tk')}).observe(el,{childList:true})});
 }
 // guided menu
-const cols=$('.cols'),groups=all('.cols>div'),icons=['fattoush','mishkak','chmajboos','kunafa'].map(n=>Object.assign(new Image(),{src:`images/dishes/${n}.svg`,alt:'',className:'ti'}));
+const cols=$('.cols'),groups=all('.cols>div'),icons=['fattoush','mishkak','chmajboos','kunafa','karak'].map(n=>Object.assign(new Image(),{src:`images/dishes/${n}.svg`,alt:'',className:'ti'}));
 const row=c=>make('div','','',c),btn=(a,b,f,c)=>{const x=make('button',a,b,c);x.type='button';x.onclick=f;return x};
 const sets=row('sets'),tabs=row('tabs'),veg=row('tabs'),table=row('sufra'),next=btn('التالي ←','Next →',()=>{show((now+1)%4);tabs.scrollIntoView({block:'start'})},'solid next');
 let now=0;const show=n=>{now=n;groups.forEach((g,i)=>g.hidden=n>=0&&i!==n);cols.classList.toggle('showall',n<0);next.hidden=n<0;[...tabs.children].forEach((t,i)=>t.setAttribute('aria-pressed',i===(n<0?groups.length:n)))};
