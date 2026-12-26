@@ -182,7 +182,7 @@ body.tray .float{display:none}
 </style>
 </head>
 <body>
-<header><a href="#top" aria-label="Mama Reema"><img width="256" height="256" src="images/logo-4.webp" alt=""></a><nav><a data-en="Story" href="#story">حكايتنا</a><a data-en="Menu" href="#sufra">القائمة</a><a data-en="Book" href="#reserve">احجزوا</a><a data-en="Visit" href="#visit">الموقع</a></nav><div style="display:flex;gap:8px"><button type="button" id="ask" aria-haspopup="dialog"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2-3.5A8 8 0 1 1 21 12zM8.5 12h.01M12.5 12h.01M16.5 12h.01"/></svg><i><img src="images/logo-4.webp" alt=""></i><span><b data-en="Ask us">اسألونا</b><small data-en="Instant replies">نرد عليكم فوراً</small></span></button><button id="lang">English</button></div></header>
+<header><a href="#top" aria-label="Mama Reema"><img width="256" height="256" src="images/logo-4.webp" alt=""></a><nav><a data-en="Story" href="#story">حكايتنا</a><a data-en="Menu" href="#sufra">القائمة</a><a data-en="Book" href="#reserve">احجزوا</a><a data-en="Visit" href="#visit">الموقع</a></nav><div style="display:flex;gap:8px"><button type="button" id="ask" aria-haspopup="dialog"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2-3.5A8 8 0 1 1 21 12zM8.5 12h.01M12.5 12h.01M16.5 12h.01"/></svg><i><img src="images/logo-4.webp" alt=""></i><span><b data-en="Ask us">اسألونا</b><small data-en="Instant replies">نرد عليكم فوراً</small></span></button><button type="button" id="lang" aria-label="English" title="English"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></button></div></header>
 <main>
 <section class="hero" id="top"><img width="1400" height="933" class="bg" src="images/hero-grill.webp" alt="" fetchpriority="high"><video muted loop playsinline></video><div class="intro"><h1 data-en="Mama Reema’s table">سفرة ماما ريما</h1><p data-en="Welcome to our table: charcoal grills and plenty of mezze, in Al Khuwair.">حيّاكم على سفرتنا: مشاوي على الفحم، ومزّة تترس الطاولة، في الخوير.</p><div class="row"><a class="btn gold cta" href="#reserve" data-en="Book a table">احجزوا طاولتكم</a><a class="btn" href="#sufra" data-en="What’s on the table?">إيش على السفرة؟</a></div></div><div class="open"><strong data-en="Opening Saturday 2 January, 12 noon">نفتح السبت ٢ يناير، ١٢ ظهراً</strong><div class="count"><div><b id="d">0</b><span data-en="days">يوم</span></div><div><b id="h">0</b><span data-en="hours">ساعة</span></div><div><b id="m">0</b><span data-en="min">دقيقة</span></div><div><b id="s">0</b><span data-en="sec">ثانية</span></div></div></div></section>
 <section id="story" class="light two"><div><h2 data-en="Come in, make yourself at home">تفضّلوا، البيت بيتكم</h2><p data-en="Here the welcome comes before the order. Hot bread, shared plates and long stories." class="lead">عندنا الترحيب قبل الطلب. خبز حار، وصحون تدور بينكم، والسوالف تطول.</p><dl><div><dt data-en="Heritage">أصالة</dt><dd data-en="Arabic cooking the way you know it from home.">وصفات عربية مثل ما تعرفونها من بيت العائلة.</dd></div><div><dt data-en="Warmth">دفء</dt><dd data-en="Golden light and room for everyone.">ضوء ذهبي ومقاعد تتسع للجميع.</dd></div><div><dt data-en="Quiet luxury">فخامة هادئة</dt><dd data-en="Care in every detail, from plate to cup.">عناية بكل تفصيلة، من الطبق إلى الفنجان.</dd></div></dl></div><img width="1000" height="1333" class="arch" src="images/story-mezze-table.webp" alt="" loading="lazy"></section>
@@ -336,7 +336,7 @@ const txt = e => e.dataset[en ? 'en' : 'ar'];
 $('#lang').onclick = () => {
   en = !en; const r = document.documentElement; r.lang = en ? 'en' : 'ar'; r.dir = en ? 'ltr' : 'rtl';
   all('[data-en]').forEach(e => e.textContent = txt(e));
-  $('#lang').textContent = en ? 'العربية' : 'English'; book();
+  $('#lang').ariaLabel = $('#lang').title = en ? 'العربية' : 'English'; book();
 };
 
 // Booking: Muscat time (UTC+4), last booking 11 pm
@@ -741,6 +741,24 @@ header nav a[href="#visit"]:before{content:"";width:22px;height:22px;background:
 #chat .dish button{width:44px;height:44px;padding:0;border:1px solid var(--au);border-radius:50%;background:none;color:inherit;font-size:1.4rem;line-height:1;cursor:pointer}#chat .dish button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#e0bd72}
 #chat .picks{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:var(--g);color:#f4f1e8;font-weight:700}#chat .picks button{min-height:44px;padding:6px 18px;border:0;border-radius:99px;background:var(--au);color:var(--d)}
 #chat .quick{flex:none;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-top:8px}#chat .quick button{flex:none;min-height:44px;white-space:nowrap}
+</style>
+<style>
+header{border-bottom-color:#c9a25433;box-shadow:0 10px 30px -18px #000}
+header #lang{display:grid;place-items:center;width:44px;height:44px;min-height:44px;flex:none;padding:0!important;border:1px solid #c9a25466;border-radius:50%;background:none;color:#e0bd72;cursor:pointer;transition:background .2s,border-color .2s}
+header #lang:after,[dir] header #lang:after{content:none}header #lang svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+header #lang:hover{background:#c9a2541f;border-color:#c9a254}
+header>div{align-items:center}
+@media(min-width:701px){
+header{display:grid;grid-template-columns:1fr auto 1fr;height:78px;padding-block:0}
+header>a{justify-self:start;display:flex;align-items:center;gap:10px;text-decoration:none;color:#e0bd72;font-weight:900;font-size:1.2rem;white-space:nowrap}header>a img{width:52px}
+header>a:after{content:"ماما ريما";display:block}[dir=ltr] header>a:after{content:"Mama Reema"}
+header nav{display:flex;gap:2px;padding:5px;border-radius:99px;background:#f4f1e80d;border:1px solid #c9a25426}
+header nav a{display:grid;place-items:center;min-height:40px;padding:0 18px;border-radius:99px;font-size:1rem;text-decoration:none;white-space:nowrap;color:#f4f1e8cc;transition:background .2s,color .2s}
+header nav a:after{display:none}header nav a:hover{color:#fff;background:#f4f1e814}header nav a.on{background:#f4f1e8;color:#0b2115;font-weight:700}
+header>div{justify-self:end;gap:10px!important}
+header #ask,header .navbook,header #lang{margin:0!important;height:44px;min-height:44px;border-radius:99px;white-space:nowrap}header #lang{order:7}header #ask{order:8;border-color:#c9a25466}header .navbook{order:9;padding:0 22px}
+}
+@media(min-width:701px) and (max-width:1020px){header{gap:8px;padding-inline:12px}header>a:after{display:none!important}header nav a{padding:0 10px}header #ask{padding:0 12px}header #ask span{display:none}}
 </style>
 </body></html>
 <style id="polish">
