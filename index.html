@@ -182,7 +182,7 @@ body.tray .float{display:none}
 </style>
 </head>
 <body>
-<header><a href="#top" aria-label="Mama Reema"><img width="256" height="256" src="images/logo-4.webp" alt=""></a><nav><a data-en="Story" href="#story">حكايتنا</a><a data-en="Menu" href="#sufra">القائمة</a><a data-en="Reserve" href="#reserve">الحجز</a><a data-en="Visit" href="#visit">الموقع</a></nav><div style="display:flex;gap:8px"><button type="button" id="ask" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2-3.500A8 8 0 1 1 21 12zM8.500 12h.01M12.500 12h.01M16.500 12h.01"/></svg><span><b data-en="Ask us now">اسألونا الحين</b><small data-en="Menu, hours, booking">القائمة، الأوقات، الحجز</small></span></button><button id="lang">English</button></div></header>
+<header><a href="#top" aria-label="Mama Reema"><img width="256" height="256" src="images/logo-4.webp" alt=""></a><nav><a data-en="Story" href="#story">حكايتنا</a><a data-en="Menu" href="#sufra">القائمة</a><a data-en="Reserve" href="#reserve">الحجز</a><a data-en="Visit" href="#visit">الموقع</a></nav><div style="display:flex;gap:8px"><button type="button" id="ask" aria-haspopup="dialog"><i><img src="images/logo-4.webp" alt=""></i><span><b data-en="Ask us now">اسألونا الحين</b><small data-en="Instant replies">نرد عليكم فوراً</small></span></button><button id="lang">English</button></div></header>
 <main>
 <section class="hero" id="top"><img width="1400" height="933" class="bg" src="images/hero-grill.webp" alt="" fetchpriority="high"><video muted loop playsinline></video><div class="intro"><h1 data-en="Mama Reema’s table">سفرة ماما ريما</h1><p data-en="Welcome to our table: charcoal grills and plenty of mezze, in Al Khuwair.">حيّاكم على سفرتنا: مشاوي على الفحم، ومزّة تترس الطاولة، في الخوير.</p><div class="row"><a class="btn gold" href="#reserve" data-en="Book a table">احجزوا طاولتكم</a><a class="btn" href="#sufra" data-en="What’s on the table?">إيش على السفرة؟</a></div></div><div class="open"><strong data-en="Opening Saturday 2 January, 12 noon">نفتح السبت ٢ يناير، ١٢ ظهراً</strong><div class="count"><div><b id="d">0</b><span data-en="days">يوم</span></div><div><b id="h">0</b><span data-en="hours">ساعة</span></div><div><b id="m">0</b><span data-en="min">دقيقة</span></div><div><b id="s">0</b><span data-en="sec">ثانية</span></div></div></div></section>
 <section id="story" class="light two"><div><h2 data-en="Come in, make yourself at home">تفضّلوا، البيت بيتكم</h2><p data-en="Here the welcome comes before the order. Hot bread, shared plates and long stories." class="lead">عندنا الترحيب قبل الطلب. خبز حار، وصحون تدور بينكم، والسوالف تطول.</p><dl><div><dt data-en="Heritage">أصالة</dt><dd data-en="Arabic cooking the way you know it from home.">وصفات عربية مثل ما تعرفونها من بيت العائلة.</dd></div><div><dt data-en="Warmth">دفء</dt><dd data-en="Golden light and room for everyone.">ضوء ذهبي ومقاعد تتسع للجميع.</dd></div><div><dt data-en="Quiet luxury">فخامة هادئة</dt><dd data-en="Care in every detail, from plate to cup.">عناية بكل تفصيلة، من الطبق إلى الفنجان.</dd></div></dl></div><img width="1000" height="1333" class="arch" src="images/story-mezze-table.webp" alt="" loading="lazy"></section>
@@ -220,11 +220,11 @@ if(p.img)box.append(Object.assign(new Image(),{src:p.img,alt:'',style:'max-width
 const h=document.createElement('h2');set(h,p.ar||p.en,p.en||p.ar);box.append(h);document.getElementById('top').after(box)}
 })();
 </script>
-<dialog id="chat" aria-label="Chat">
-<style>header>a{white-space:nowrap}@media(max-width:700px){header button{padding-inline:14px}}#chat{margin:auto;width:min(420px,calc(100% - 24px));max-height:80dvh;padding:16px;border:1px solid var(--au);border-radius:20px;background:#0b2115;color:#f4f1e8}#chat[open]{display:flex;flex-direction:column;gap:12px}#chat::backdrop{background:#000a}#chat .top{display:flex;justify-content:space-between;align-items:center;color:var(--au)}#chat .log{overflow:auto;min-height:120px}#chat .log p{width:fit-content;max-width:85%;margin-bottom:8px;padding:8px 14px;border-radius:14px;background:#ffffff14;white-space:pre-wrap}#chat .log p.me{margin-inline-start:auto;background:var(--au);color:#0b2115}#chat form{display:flex;gap:8px}#chat input{flex:1;min-width:0;padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;color:#143823;font-weight:400}</style>
-<div class="top"><b data-en="Ask about the table">اسألوا عن سفرتنا</b><button type="button" data-close aria-label="إغلاق / Close">✕</button></div>
+<dialog id="chat" aria-label="Chat" tabindex="-1">
+<div class="top"><i><img src="images/logo-4.webp" alt=""></i><div><b data-en="Mama Reema">ماما ريما</b><small data-en="AI assistant, replies instantly">مساعد ذكي، يرد فوراً</small></div><button type="button" data-close aria-label="إغلاق / Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div class="log" aria-live="polite"><p dir="auto" data-en="Welcome! Ask about the menu, hours or booking.">حيّاكم! اسألوا عن القائمة أو الأوقات أو الحجز.</p></div>
-<form><input required maxlength="500" dir="auto" aria-label="سؤالكم / Your question"><button class="gold" data-en="Send">إرسال</button></form>
+<div class="quick"><button type="button" data-en="When are you open?">متى تفتحون؟</button><button type="button" data-en="What is on the menu?">وش عندكم في القائمة؟</button><button type="button" data-en="How do I book?">كيف أحجز؟</button><button type="button" data-en="Is there parking?">فيه مواقف؟</button></div>
+<form><input required maxlength="500" dir="auto" autocomplete="off" aria-label="سؤالكم / Your question"><button aria-label="إرسال / Send"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></form>
 </dialog>
 <script>
 (()=>{
@@ -234,21 +234,26 @@ const show = (text, cls = '') => {
   const p = Object.assign(document.createElement('p'), { textContent: text, dir: 'auto', className: cls });
   log.append(p); p.scrollIntoView({ block: 'nearest' }); return p;
 };
-document.getElementById('ask').onclick = () => box.showModal();
+document.getElementById('ask').onclick = () => {
+  const en = document.documentElement.lang === 'en'; input.placeholder = en ? 'Type your question…' : 'اكتبوا سؤالكم…';
+  box.showModal(); (matchMedia('(min-width:701px)').matches ? input : box).focus();
+};
+const quick = box.querySelector('.quick');
+quick.onclick = e => { const b = e.target.closest('button'); if (b) { input.value = b.textContent; form.requestSubmit(); } };
 box.querySelector('[data-close]').onclick = () => box.close();
 form.onsubmit = async e => {
   e.preventDefault();
   const content = input.value.trim(), en = document.documentElement.lang === 'en';
   if (!content || form.busy) return;
-  form.busy = true; input.value = ''; show(content, 'me'); messages.push({ role: 'user', content });
-  const p = show('…');
+  form.busy = true; input.value = ''; quick.hidden = true; show(content, 'me'); messages.push({ role: 'user', content });
+  const p = show('', 'typing');
   try {
     const res = await fetch(CHAT || 'about:invalid', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages }) });
     const { reply } = await res.json();
     p.textContent = reply;
     if (res.ok) messages.push({ role: 'assistant', content: reply });
   } catch { p.textContent = en ? 'Chat is unavailable. Please use the booking section.' : 'المحادثة غير متاحة حالياً. تقدرون تحجزون من قسم الحجز.'; }
-  form.busy = false;
+  p.className = ''; p.scrollIntoView({ block: 'nearest' }); form.busy = false;
 };
 })();
 </script>
@@ -567,14 +572,26 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 @media(max-width:700px){.card>img.banner{height:130px;margin-bottom:16px}.card>img:not(.banner){width:60px;margin-bottom:6px}}
 </style>
 <style>
-#ask{position:fixed;z-index:14;inset-inline-start:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:10px;min-height:60px;padding:8px 22px 8px 18px;border:2px solid #f4f1e8;border-radius:99px;background:#c9a254;color:#0b2115;text-align:start;line-height:1.3;box-shadow:0 10px 30px #0008;animation:ping 2.4s 3}
-#ask svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}#ask b{display:block;font-size:1.1rem}#ask small{display:block;font-size:.8rem}
-@keyframes ping{40%{box-shadow:0 0 0 16px #c9a25400,0 10px 30px #0008}0%{box-shadow:0 0 0 0 #c9a254cc,0 10px 30px #0008}}
-body.tray #ask{bottom:110px}
+#ask{position:fixed;z-index:14;inset-inline-start:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:12px;min-height:64px;padding:7px 7px;padding-inline-end:24px;border:0;border-radius:99px;background:linear-gradient(135deg,#e8c778,#c9a254);color:#0b2115;text-align:start;line-height:1.35;box-shadow:0 12px 32px #0007}
+#ask i{position:relative;display:grid;place-items:center;width:50px;height:50px;flex:none;border-radius:50%;background:#fffaf2}#ask i img{width:42px;height:42px}#ask i:after,#chat .top i:after{content:"";position:absolute;bottom:1px;inset-inline-end:1px;width:12px;height:12px;border-radius:50%;background:#2fbf71;border:2px solid #fffaf2}
+#ask b{display:block;font-size:1.1rem}#ask small{display:block;font-size:.8rem}
+#chat{width:min(400px,calc(100% - 24px));height:min(600px,calc(100dvh - 40px));max-height:none;margin:auto;margin-bottom:20px;margin-inline:20px auto;padding:0;overflow:hidden;border:0;border-radius:28px;background:#f4f1e8;color:#143823;box-shadow:0 30px 80px #000a;outline:0}
+#chat[open]{display:flex;flex-direction:column;animation:pop .3s ease-out}@keyframes pop{from{translate:0 24px;opacity:0}}#chat::backdrop{background:#0006}
+#chat svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#chat .top{display:flex;align-items:center;gap:12px;padding:16px;background:#0b2115;color:#f4f1e8}#chat .top i{position:relative;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#fffaf2}#chat .top img{width:40px}#chat .top div{flex:1;line-height:1.4}#chat .top b{display:block;color:#e0bd72;font-size:1.15rem}#chat .top small{opacity:.75}
+#chat .top button{width:44px;height:44px;padding:0;display:grid;place-items:center;border:0;border-radius:50%;background:#ffffff14;color:inherit}
+#chat .log{flex:1;overflow:auto;padding:16px;overscroll-behavior:contain}#chat .log p{width:fit-content;max-width:85%;margin:0 0 10px;padding:10px 16px;border-radius:20px;border-start-start-radius:6px;background:#fff;box-shadow:0 2px 8px #0b211514;white-space:pre-wrap;line-height:1.7}
+#chat .log p.me{margin-inline-start:auto;border-start-start-radius:20px;border-start-end-radius:6px;background:#143823;color:#f4f1e8}
+#chat .log p.typing{width:56px;height:40px;background:#fff radial-gradient(circle closest-side,#c9a254 90%,#0000) center/12px 8px repeat-x content-box;padding:16px 10px;animation:blink 1s infinite alternate}@keyframes blink{to{opacity:.4}}
+#chat .quick[hidden]{display:none}#chat .quick{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 12px}#chat .quick button{min-height:40px;padding:6px 14px;border:1px solid #c9a254;border-radius:99px;background:#fffaf2;color:inherit}#chat .quick button:hover{background:#c9a25433}
+#chat form{display:flex;gap:8px;padding:12px;background:#fff;border-top:1px solid #14382314}#chat input{flex:1;min-width:0;min-height:48px;padding:0 18px;border:1px solid #14382322;border-radius:99px;background:#f4f1e8;color:inherit;font:inherit;font-size:16px}#chat input:focus{outline:0;border-color:#c9a254}[dir=rtl] #chat input:placeholder-shown{direction:rtl}
+#chat form button{flex:none;width:48px;height:48px;padding:0;display:grid;place-items:center;border:0;border-radius:50%;background:#c9a254;color:#0b2115}
 @media(min-width:701px){.open{padding-inline-start:260px}}
-@media(max-width:700px){#ask{position:static;gap:6px;min-height:46px;padding:4px 10px;border:0;box-shadow:none;margin-inline:auto 0;white-space:nowrap}header{gap:8px!important;padding-inline:10px!important}header>a{gap:6px!important;font-size:1rem!important}header>a img{width:40px}header>a:after{font-size:inherit}#lang{padding-inline:10px!important}#ask svg{width:22px;height:22px}#ask b{font-size:.95rem}#ask small{display:none}}
-@media(max-width:359px){header>a:after{display:none}}
-@media(prefers-reduced-motion:reduce){#ask{animation:none}}
+@media(max-width:700px){#ask{position:static;gap:6px;min-height:46px;padding:4px;padding-inline-end:12px;margin-inline:auto 0;white-space:nowrap;box-shadow:none}#ask i{width:38px;height:38px}#ask i img{width:32px;height:32px}#ask b{font-size:.9rem}#ask small{display:none}
+header{gap:8px!important;padding-inline:10px!important}header>a{gap:6px!important;font-size:1rem!important}header>a img{width:40px}#lang{padding-inline:10px!important}
+#chat{width:100%;max-width:100%;height:88dvh;margin:auto 0 0;border-radius:28px 28px 0 0}}
+@media(max-width:389px){header>a:after{display:none}}
+@media(prefers-reduced-motion:reduce){#chat[open],#chat .log p.typing{animation:none}}
 </style>
 <script>
 (()=>{const b=$('#ask'),home=document.createComment('ask'),wide=matchMedia('(min-width:701px)');b.before(home);
