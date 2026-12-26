@@ -195,6 +195,26 @@ body.tray .float{display:none}
 </main>
 <footer><div class="foot"><div class="brand"><img width="256" height="256" src="images/logo-4.webp" alt=""><div><b data-en="Mama Reema">ماما ريما</b><p data-en="Opening 2 January 2027">الافتتاح ٢ يناير ٢٠٢٧</p></div></div><div><h3 data-en="Visit">زورونا</h3><p data-en="Al Khuwair, Muscat, Oman">الخوير، مسقط، سلطنة عُمان</p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Al+Khuwair+Muscat" data-en="Directions">الاتجاهات</a></div><div><h3 data-en="Hours">أوقات العمل</h3><p data-en="Daily 12 noon – midnight">يومياً ١٢ ظهراً – ١٢ ليلاً</p><p data-en="Friday from 1 pm">الجمعة من ١ ظهراً</p><a class="btn gold" href="#reserve" data-en="Book a table">احجزوا طاولة</a></div></div><small class="legal" data-en="© 2027 Mama Reema">© ٢٠٢٧ ماما ريما</small></footer>
 <a data-en="Reserve" class="btn gold float" href="#reserve">احجزوا</a>
+<script src="https://chatbot-mamareema.ghaidakalosh008.workers.dev/data.js"></script>
+<script>
+(()=>{
+const d=window.DATA;if(!d)return;
+const set=(e,ar,en)=>{e.textContent=ar;e.dataset.en=en};
+document.querySelectorAll('.cols>div').forEach((g,n)=>{const s=d.sections[n],ul=g.querySelector('ul'),old=[...ul.children],tpl=old[0];
+ul.replaceChildren(...s.items.filter(i=>!i.off).map(i=>{const li=(old.find(l=>l.querySelector('b').textContent===i.ar)||tpl).cloneNode(true);
+set(li.querySelector('b'),i.ar,i.en);const pic=li.querySelector('img');if(i.img){pic.src=i.img;pic.style.cssText='width:100%;height:100%;object-fit:cover;border-radius:50%'}else if(!old.some(l=>l.querySelector('b').dataset.ar===i.ar||l.querySelector('b').textContent===i.ar))pic.src='images/logo-4.webp';set(li.querySelector('span'),i.dar,i.den);
+set(li.querySelector('em'),i.p.toLocaleString('ar-EG',{minimumFractionDigits:3})+' ر.ع','OMR '+i.p.toFixed(3));return li}))});
+const t=(v,l)=>new Date('2000-01-01T'+v+'Z').toLocaleTimeString(l,{hour:'numeric',minute:'2-digit',timeZone:'UTC'});
+const dd=document.querySelectorAll('.info dd');[d.wk,d.fri].forEach((h,n)=>set(dd[n+1],t(h[0],'ar-EG')+' – '+t(h[1],'ar-EG'),t(h[0],'en-GB')+' – '+t(h[1],'en-GB')));
+const f=document.querySelectorAll('.foot>div:nth-child(3) p');set(f[0],'يومياً '+dd[1].textContent,'Daily '+dd[1].dataset.en);set(f[1],'الجمعة '+dd[2].textContent,'Friday '+dd[2].dataset.en);
+const day=l=>new Date(d.opening+'+04:00').toLocaleString(l,{weekday:'long',day:'numeric',month:'long',hour:'numeric',timeZone:'Asia/Muscat'});
+set(document.querySelector('.open strong'),'نفتح '+day('ar-EG'),'Opening '+day('en-GB'));
+const p=d.promo,now=new Date(Date.now()+144e5).toISOString().slice(0,10);
+if(p.on&&(!p.frm||p.frm<=now)&&(!p.to||p.to>=now)){const box=document.createElement('section');box.style.textAlign='center';
+if(p.img)box.append(Object.assign(new Image(),{src:p.img,alt:'',style:'max-width:100%;border-radius:16px'}));
+const h=document.createElement('h2');set(h,p.ar,p.en);box.append(h);document.getElementById('top').after(box)}
+})();
+</script>
 <dialog id="chat" aria-label="Chat">
 <style>header>a{white-space:nowrap}@media(max-width:700px){header button{padding-inline:14px}}#chat{margin:auto;width:min(420px,calc(100% - 24px));max-height:80dvh;padding:16px;border:1px solid var(--au);border-radius:20px;background:#0b2115;color:#f4f1e8}#chat[open]{display:flex;flex-direction:column;gap:12px}#chat::backdrop{background:#000a}#chat .top{display:flex;justify-content:space-between;align-items:center;color:var(--au)}#chat .log{overflow:auto;min-height:120px}#chat .log p{width:fit-content;max-width:85%;margin-bottom:8px;padding:8px 14px;border-radius:14px;background:#ffffff14;white-space:pre-wrap}#chat .log p.me{margin-inline-start:auto;background:var(--au);color:#0b2115}#chat form{display:flex;gap:8px}#chat input{flex:1;min-width:0;padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;color:#143823;font-weight:400}</style>
 <div class="top"><b data-en="Ask about the table">اسألوا عن سفرتنا</b><button type="button" data-close aria-label="إغلاق / Close">✕</button></div>
@@ -228,8 +248,8 @@ form.onsubmit = async e => {
 })();
 </script>
 <script>
-const PHONE = '601160991655'; // temporary test number: replace with the restaurant's before launch
-const OPENING = '2027-01-02T12:00:00+04:00';
+const PHONE = window.DATA?.phone || '601160991655'; // temporary test number: replace with the restaurant's before launch
+const OPENING = (window.DATA?.opening || '2027-01-02T12:00') + ':00+04:00';
 const VIDEO = '';  // e.g. 'hero.mp4'
 const $ = s => document.querySelector(s), all = s => [...document.querySelectorAll(s)];
 let en = false;
@@ -243,11 +263,11 @@ $('#lang').onclick = () => {
 };
 
 // Booking: Muscat time (UTC+4), last booking 11 pm
-const DAY = 864e5, muscat = () => new Date(Date.now() + 144e5).toISOString();
+const DAY = 864e5, mins = v => +v.slice(0, 2) * 60 + +v.slice(3), hours = d => (new Date(d).getUTCDay() === 5 ? window.DATA?.fri || ['13:00', '00:00'] : window.DATA?.wk || ['12:00', '00:00']), last = d => (mins(hours(d)[1]) || 1440) - 60, muscat = () => new Date(Date.now() + 144e5).toISOString();
 const slots = d => {
   const now = muscat(), min = d === now.slice(0, 10) ? +now.slice(11, 13) * 60 + +now.slice(14, 16) + 60 : 0;
-  const open = new Date(d).getUTCDay() === 5 ? 780 : 720;
-  return Array.from({ length: (1380 - open) / 30 + 1 }, (_, i) => open + i * 30).filter(m => m >= min);
+  const open = mins(hours(d)[0]);
+  return Array.from({ length: Math.floor((last(d) - open) / 30) + 1 }, (_, i) => open + i * 30).filter(m => m >= min);
 };
 let first = [OPENING.slice(0, 10), muscat().slice(0, 10)].sort()[1];
 if (!slots(first).length) first = new Date(+new Date(first) + DAY).toISOString().slice(0, 10);
@@ -264,7 +284,7 @@ const message = () => {
 const dishes = () => all('.cols :checked').map(i => i.nextElementSibling.textContent);
 const book = () => {
   const free = slots(pick.d);
-  const min = free[0], max = 1380;
+  const min = free[0], max = last(pick.d);
   pick.t = Math.min(max, Math.max(min, pick.t));
   $('#guests').textContent = (+pick.g).toLocaleString(en ? 'en' : 'ar-EG') + (pick.g == 12 ? '+' : '');
   chips('#days', 'd', [0, 1, 2].map(i => new Date(+new Date(first) + i * DAY).toISOString().slice(0, 10)).map(d => [d, fmt(d, { weekday: 'short', day: 'numeric', month: 'short' })]));
@@ -282,7 +302,7 @@ $('.book').onchange = ({ target: el }) => {
 };
 const typed = () => { const [h, m] = $('#time').value.split(':'); return +h * 60 + +m; };
 // accept in-range times while typing; snap to opening hours when the field is left
-$('#time').oninput = () => { const t = typed(), bad = !$('#time').value || t < slots(pick.d)[0] || t > 1380; $('#hrs').classList.toggle('bad', bad); if (!bad) { pick.t = t; book(); } };
+$('#time').oninput = () => { const t = typed(), bad = !$('#time').value || t < slots(pick.d)[0] || t > last(pick.d); $('#hrs').classList.toggle('bad', bad); if (!bad) { pick.t = t; book(); } };
 $('#time').onblur = () => { if ($('#time').value) pick.t = typed(); $('#hrs').classList.remove('bad'); book(); };
 all('.stepper button').forEach(b => b.onclick = () => { pick.g = Math.min(12, Math.max(1, +pick.g + +b.dataset.n)); book(); });
 $('.cols').onchange = () => {
