@@ -226,7 +226,8 @@ const h=document.createElement('h2');set(h,p.ar||p.en,p.en||p.ar);box.append(h);
 <dialog id="chat" aria-label="Chat" tabindex="-1">
 <div class="top"><i><img src="images/logo-4.webp" alt=""></i><div><b data-en="Mama Reema">ماما ريما</b><small data-en="AI assistant, replies instantly">مساعد ذكي، يرد فوراً</small></div><button type="button" data-close aria-label="إغلاق / Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div class="log" aria-live="polite"><p dir="auto" data-en="Welcome! Ask about the menu, hours or booking.">حيّاكم! اسألوا عن القائمة أو الأوقات أو الحجز.</p></div>
-<div class="quick"><button type="button" data-en="When are you open?">متى تفتحون؟</button><button type="button" data-en="What is on the menu?">وش عندكم في القائمة؟</button><button type="button" data-en="How do I book?">كيف أحجز؟</button><button type="button" data-en="Is there parking?">فيه مواقف؟</button></div>
+<div class="picks" hidden><span aria-live="polite"></span><button type="button"></button></div>
+<div class="quick"></div>
 <form><input required maxlength="500" dir="auto" autocomplete="off" aria-label="سؤالكم / Your question"><button aria-label="إرسال / Send"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></form>
 </dialog>
 <script>
@@ -239,29 +240,87 @@ const show = (text, cls = '') => {
 };
 document.getElementById('ask').onclick = () => {
   const en = document.documentElement.lang === 'en'; input.placeholder = en ? 'Type your question…' : 'اكتبوا سؤالكم…';
-  box.showModal(); (matchMedia('(min-width:701px)').matches ? input : box).focus();
+  chips(); tray(); box.showModal(); (matchMedia('(min-width:701px)').matches ? input : box).focus();
 };
-const quick = box.querySelector('.quick');
-quick.onclick = e => { const b = e.target.closest('button'); if (b) { input.value = b.textContent; form.requestSubmit(); } };
+const quick = box.querySelector('.quick'), bar = box.querySelector('.picks');
+const isEn = () => document.documentElement.lang === 'en';
+const el = (tag, props, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+const norm = t => t.toLowerCase().replace(/[\u064B-\u0652]/g, '').replace(/[أإآ]/g, 'ا');
+const name = li => li.querySelector('b').textContent;
+const items = () => [...document.querySelectorAll('.cols li')];
+
+// dishes named in a reply, longest name first so "Lamb" never matches inside "Lamb majboos"
+const find = text => {
+  let rest = norm(text);
+  return items().flatMap(li => ['ar', 'en'].map(k => [norm(li.querySelector('b').dataset[k] || ''), li]))
+    .sort((a, b) => b[0].length - a[0].length)
+    .flatMap(([n, li]) => { const at = n ? rest.indexOf(n) : -1; if (at < 0) return []; rest = rest.replaceAll(n, '#'.repeat(n.length)); return [[at, li]]; })
+    .sort((a, b) => a[0] - b[0]).map(x => x[1]).filter((li, i, a) => a.indexOf(li) === i);
+};
+
+// cards share the menu checkboxes, so a pick goes straight into the booking message
+const sync = () => log.querySelectorAll('.dish button').forEach(b => {
+  const on = b.li.querySelector('input').checked;
+  b.textContent = on ? '✓' : '+'; b.setAttribute('aria-pressed', on);
+});
+const tray = () => {
+  const picked = items().filter(li => li.querySelector('input').checked), en = isEn();
+  bar.hidden = !picked.length;
+  const total = picked.reduce((t, li) => t + +li.querySelector('em').dataset.en.replace(/[^\d.]/g, ''), 0);
+  bar.firstChild.textContent = en ? `${picked.length} picked, OMR ${total.toFixed(3)}` : `اخترتوا ${picked.length.toLocaleString('ar-EG')}، ${total.toLocaleString('ar-EG', { minimumFractionDigits: 3 })} ر.ع`;
+  bar.lastChild.textContent = en ? 'Add to booking' : 'أضيفوه للحجز';
+};
+const cards = list => el('ul', { className: 'dishes' }, ...list.map(li => {
+  const add = el('button', { type: 'button', li, ariaLabel: `${isEn() ? 'Add' : 'إضافة'} ${name(li)}`, onclick: () => {
+    const box = li.querySelector('input'); box.checked = !box.checked; box.dispatchEvent(new Event('change', { bubbles: true })); sync(); tray();
+  } });
+  return el('li', { className: 'dish' },
+    el('img', { src: li.querySelector('img').src, alt: '' }),
+    el('div', {}, el('b', { textContent: name(li) }), el('small', { textContent: li.querySelector('span').textContent }), el('em', { textContent: li.querySelector('em').textContent })), add);
+}));
+bar.lastChild.onclick = () => { box.close(); $('#reserve').scrollIntoView(); };
+
+const chip = (label, run) => el('button', { type: 'button', textContent: label, onclick: () => { if (!form.busy) run(label); } });
+const ask = text => { input.value = text; form.requestSubmit(); };
+// menu sections answer instantly from the page, no AI call
+const chips = () => {
+  const en = isEn();
+  quick.replaceChildren(
+    ...[...document.querySelectorAll('.cols>div')].map(g => chip(g.querySelector('h3').textContent, label => {
+      const list = [...g.querySelectorAll('li')], p = (show(label, 'me'), show(en ? 'Here you go:' : 'تفضلوا:')), c = cards(list);
+      p.after(c); sync(); p.scrollIntoView();
+      messages.push({ role: 'user', content: label }, { role: 'assistant', content: list.map(name).join(', ') });
+    })),
+    ...(en ? ['When are you open?', 'How do I book?', 'Is there parking?'] : ['متى تفتحون؟', 'كيف أحجز؟', 'فيه مواقف؟']).map(q => chip(q, ask)));
+};
 box.querySelector('[data-close]').onclick = () => box.close();
 form.onsubmit = async e => {
   e.preventDefault();
   const content = input.value.trim(), en = document.documentElement.lang === 'en';
   if (!content || form.busy) return;
-  form.busy = true; input.value = ''; quick.hidden = true; show(content, 'me'); messages.push({ role: 'user', content });
+  form.busy = true; input.value = ''; show(content, 'me'); messages.push({ role: 'user', content });
   const p = show('', 'typing');
   try {
     const res = await fetch(CHAT || 'about:invalid', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages }) });
     const { reply } = await res.json();
     p.textContent = reply;
     if (res.ok) messages.push({ role: 'assistant', content: reply });
+    const list = res.ok ? find(reply) : [];
+    if (list.length) {
+      // drop the lines the cards replace
+      const names = list.flatMap(li => ['ar', 'en'].map(k => norm(li.querySelector('b').dataset[k] || '\0')));
+      p.textContent = reply.split('\n').filter(l => !names.some(n => norm(l).replace(/^[\s\-•\d.)]+/, '').startsWith(n))).join('\n').trim() || (en ? 'Here you go:' : 'تفضلوا:');
+      p.after(cards(list)); sync();
+    }
   } catch { p.textContent = en ? 'Chat is unavailable. Please use the booking section.' : 'المحادثة غير متاحة حالياً. تقدرون تحجزون من قسم الحجز.'; }
   p.className = ''; form.busy = false;
   if (/واتس|whats\s?app/i.test(p.textContent)) {
-    const a = Object.assign(document.createElement('a'), { className: 'go', href: 'https://wa.me/' + PHONE, target: '_blank', rel: 'noopener' });
+    log.querySelector('.go')?.remove(); // one WhatsApp button, on the latest reply
+    const a = el('a', { className: 'go', href: 'https://wa.me/' + PHONE, target: '_blank', rel: 'noopener' });
     a.innerHTML = $('#send svg').outerHTML + `<span>${en ? 'Message us on WhatsApp' : 'راسلونا واتساب'}<small dir="ltr">+${PHONE}</small></span>`;
-    p.after(a); a.scrollIntoView({ block: 'nearest' });
-  } else p.scrollIntoView({ block: 'nearest' });
+    (p.nextElementSibling || p).after(a);
+  }
+  p.scrollIntoView({ behavior: 'smooth' });
 };
 })();
 </script>
@@ -673,6 +732,16 @@ header nav a[href="#visit"]:before{content:"";width:22px;height:22px;background:
 
 
 <script>addEventListener('load', () => document.fonts.ready.then(book))</script>
+<style>
+#chat .top{border-bottom:3px double var(--au)}
+#chat .log{display:flex;flex-direction:column;align-items:flex-start;gap:10px;scroll-padding-top:8px}#chat .log>*{flex:none;margin:0}#chat .log p.me{align-self:flex-end}
+#chat .dishes{list-style:none;align-self:stretch;padding:4px 12px;background:#fffaf2;border:3px double var(--au);border-radius:18px}
+#chat .dish{display:grid;grid-template-columns:60px 1fr 44px;align-items:center;gap:12px;padding:10px 0;line-height:1.45}#chat .dish+.dish{border-top:1px dashed #c9a25488}
+#chat .dish img{width:60px;height:60px;object-fit:contain}#chat .dish b{display:block;font-size:1.05rem}#chat .dish small{display:block;font-size:.8rem;opacity:.7}#chat .dish em{font-style:normal;font-weight:900;font-size:.95rem;color:#8a6a24}
+#chat .dish button{width:44px;height:44px;padding:0;border:1px solid var(--au);border-radius:50%;background:none;color:inherit;font-size:1.4rem;line-height:1;cursor:pointer}#chat .dish button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#e0bd72}
+#chat .picks{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:var(--g);color:#f4f1e8;font-weight:700}#chat .picks button{min-height:44px;padding:6px 18px;border:0;border-radius:99px;background:var(--au);color:var(--d)}
+#chat .quick{flex:none;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-top:8px}#chat .quick button{flex:none;min-height:44px;white-space:nowrap}
+</style>
 </body></html>
 <style id="polish">
 :root{--ease:cubic-bezier(.2,.7,.1,1)}
