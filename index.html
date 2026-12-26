@@ -182,7 +182,7 @@ body.tray .float{display:none}
 </style>
 </head>
 <body>
-<header><a href="#top" aria-label="Mama Reema"><img width="256" height="256" src="images/logo-4.webp" alt=""></a><nav><a data-en="Story" href="#story">حكايتنا</a><a data-en="Menu" href="#sufra">القائمة</a><a data-en="Reserve" href="#reserve">الحجز</a><a data-en="Visit" href="#visit">الموقع</a></nav><div style="display:flex;gap:8px"><button type="button" id="ask" data-en="Ask us">اسألونا</button><button id="lang">English</button></div></header>
+<header><a href="#top" aria-label="Mama Reema"><img width="256" height="256" src="images/logo-4.webp" alt=""></a><nav><a data-en="Story" href="#story">حكايتنا</a><a data-en="Menu" href="#sufra">القائمة</a><a data-en="Reserve" href="#reserve">الحجز</a><a data-en="Visit" href="#visit">الموقع</a></nav><div style="display:flex;gap:8px"><button type="button" id="ask" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2-3.500A8 8 0 1 1 21 12zM8.500 12h.01M12.500 12h.01M16.500 12h.01"/></svg><span><b data-en="Ask us now">اسألونا الحين</b><small data-en="Menu, hours, booking">القائمة، الأوقات، الحجز</small></span></button><button id="lang">English</button></div></header>
 <main>
 <section class="hero" id="top"><img width="1400" height="933" class="bg" src="images/hero-grill.webp" alt="" fetchpriority="high"><video muted loop playsinline></video><div class="intro"><h1 data-en="Mama Reema’s table">سفرة ماما ريما</h1><p data-en="Welcome to our table: charcoal grills and plenty of mezze, in Al Khuwair.">حيّاكم على سفرتنا: مشاوي على الفحم، ومزّة تترس الطاولة، في الخوير.</p><div class="row"><a class="btn gold" href="#reserve" data-en="Book a table">احجزوا طاولتكم</a><a class="btn" href="#sufra" data-en="What’s on the table?">إيش على السفرة؟</a></div></div><div class="open"><strong data-en="Opening Saturday 2 January, 12 noon">نفتح السبت ٢ يناير، ١٢ ظهراً</strong><div class="count"><div><b id="d">0</b><span data-en="days">يوم</span></div><div><b id="h">0</b><span data-en="hours">ساعة</span></div><div><b id="m">0</b><span data-en="min">دقيقة</span></div><div><b id="s">0</b><span data-en="sec">ثانية</span></div></div></div></section>
 <section id="story" class="light two"><div><h2 data-en="Come in, make yourself at home">تفضّلوا، البيت بيتكم</h2><p data-en="Here the welcome comes before the order. Hot bread, shared plates and long stories." class="lead">عندنا الترحيب قبل الطلب. خبز حار، وصحون تدور بينكم، والسوالف تطول.</p><dl><div><dt data-en="Heritage">أصالة</dt><dd data-en="Arabic cooking the way you know it from home.">وصفات عربية مثل ما تعرفونها من بيت العائلة.</dd></div><div><dt data-en="Warmth">دفء</dt><dd data-en="Golden light and room for everyone.">ضوء ذهبي ومقاعد تتسع للجميع.</dd></div><div><dt data-en="Quiet luxury">فخامة هادئة</dt><dd data-en="Care in every detail, from plate to cup.">عناية بكل تفصيلة، من الطبق إلى الفنجان.</dd></div></dl></div><img width="1000" height="1333" class="arch" src="images/story-mezze-table.webp" alt="" loading="lazy"></section>
@@ -566,5 +566,19 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 .veg-btn:before{content:"";display:inline-block;width:.7em;height:.7em;margin-inline-end:.45em;background:currentColor;border-radius:0 100% 0 100%}
 @media(max-width:700px){.card>img.banner{height:130px;margin-bottom:16px}.card>img:not(.banner){width:60px;margin-bottom:6px}}
 </style>
+<style>
+#ask{position:fixed;z-index:14;inset-inline-start:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:10px;min-height:60px;padding:8px 22px 8px 18px;border:2px solid #f4f1e8;border-radius:99px;background:#c9a254;color:#0b2115;text-align:start;line-height:1.3;box-shadow:0 10px 30px #0008;animation:ping 2.4s 3}
+#ask svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}#ask b{display:block;font-size:1.1rem}#ask small{display:block;font-size:.8rem}
+@keyframes ping{40%{box-shadow:0 0 0 16px #c9a25400,0 10px 30px #0008}0%{box-shadow:0 0 0 0 #c9a254cc,0 10px 30px #0008}}
+body.tray #ask{bottom:110px}
+@media(min-width:701px){.open{padding-inline-start:260px}}
+@media(max-width:700px){#ask{position:static;gap:6px;min-height:46px;padding:4px 10px;border:0;box-shadow:none;margin-inline:auto 0;white-space:nowrap}header{gap:8px!important;padding-inline:10px!important}header>a{gap:6px!important;font-size:1rem!important}header>a img{width:40px}header>a:after{font-size:inherit}#lang{padding-inline:10px!important}#ask svg{width:22px;height:22px}#ask b{font-size:.95rem}#ask small{display:none}}
+@media(max-width:359px){header>a:after{display:none}}
+@media(prefers-reduced-motion:reduce){#ask{animation:none}}
+</style>
+<script>
+(()=>{const b=$('#ask'),home=document.createComment('ask'),wide=matchMedia('(min-width:701px)');b.before(home);
+const place=()=>wide.matches?document.body.append(b):home.after(b);wide.onchange=place;place();})();
+</script>
 </body>
 </html>
