@@ -182,7 +182,7 @@ body.tray .float{display:none}
 </style>
 </head>
 <body>
-<header><a href="#top" aria-label="Mama Reema"><img width="256" height="256" src="images/logo-4.webp" alt=""></a><nav><a data-en="Story" href="#story">حكايتنا</a><a data-en="Menu" href="#sufra">القائمة</a><a data-en="Reserve" href="#reserve">الحجز</a><a data-en="Visit" href="#visit">الموقع</a></nav><button id="lang">English</button></header>
+<header><a href="#top" aria-label="Mama Reema"><img width="256" height="256" src="images/logo-4.webp" alt=""></a><nav><a data-en="Story" href="#story">حكايتنا</a><a data-en="Menu" href="#sufra">القائمة</a><a data-en="Reserve" href="#reserve">الحجز</a><a data-en="Visit" href="#visit">الموقع</a></nav><div style="display:flex;gap:8px"><button type="button" id="ask" data-en="Ask us">اسألونا</button><button id="lang">English</button></div></header>
 <main>
 <section class="hero" id="top"><img width="1400" height="933" class="bg" src="images/hero-grill.webp" alt="" fetchpriority="high"><video muted loop playsinline></video><div class="intro"><h1 data-en="Mama Reema’s table">سفرة ماما ريما</h1><p data-en="Welcome to our table: charcoal grills and plenty of mezze, in Al Khuwair.">حيّاكم على سفرتنا: مشاوي على الفحم، ومزّة تترس الطاولة، في الخوير.</p><div class="row"><a class="btn gold" href="#reserve" data-en="Book a table">احجزوا طاولتكم</a><a class="btn" href="#sufra" data-en="What’s on the table?">إيش على السفرة؟</a></div></div><div class="open"><strong data-en="Opening Saturday 2 January, 12 noon">نفتح السبت ٢ يناير، ١٢ ظهراً</strong><div class="count"><div><b id="d">0</b><span data-en="days">يوم</span></div><div><b id="h">0</b><span data-en="hours">ساعة</span></div><div><b id="m">0</b><span data-en="min">دقيقة</span></div><div><b id="s">0</b><span data-en="sec">ثانية</span></div></div></div></section>
 <section id="story" class="light two"><div><h2 data-en="Come in, make yourself at home">تفضّلوا، البيت بيتكم</h2><p data-en="Here the welcome comes before the order. Hot bread, shared plates and long stories." class="lead">عندنا الترحيب قبل الطلب. خبز حار، وصحون تدور بينكم، والسوالف تطول.</p><dl><div><dt data-en="Heritage">أصالة</dt><dd data-en="Arabic cooking the way you know it from home.">وصفات عربية مثل ما تعرفونها من بيت العائلة.</dd></div><div><dt data-en="Warmth">دفء</dt><dd data-en="Golden light and room for everyone.">ضوء ذهبي ومقاعد تتسع للجميع.</dd></div><div><dt data-en="Quiet luxury">فخامة هادئة</dt><dd data-en="Care in every detail, from plate to cup.">عناية بكل تفصيلة، من الطبق إلى الفنجان.</dd></div></dl></div><img width="1000" height="1333" class="arch" src="images/story-mezze-table.webp" alt="" loading="lazy"></section>
@@ -195,6 +195,38 @@ body.tray .float{display:none}
 </main>
 <footer><div class="foot"><div class="brand"><img width="256" height="256" src="images/logo-4.webp" alt=""><div><b data-en="Mama Reema">ماما ريما</b><p data-en="Opening 2 January 2027">الافتتاح ٢ يناير ٢٠٢٧</p></div></div><div><h3 data-en="Visit">زورونا</h3><p data-en="Al Khuwair, Muscat, Oman">الخوير، مسقط، سلطنة عُمان</p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Al+Khuwair+Muscat" data-en="Directions">الاتجاهات</a></div><div><h3 data-en="Hours">أوقات العمل</h3><p data-en="Daily 12 noon – midnight">يومياً ١٢ ظهراً – ١٢ ليلاً</p><p data-en="Friday from 1 pm">الجمعة من ١ ظهراً</p><a class="btn gold" href="#reserve" data-en="Book a table">احجزوا طاولة</a></div></div><small class="legal" data-en="© 2027 Mama Reema">© ٢٠٢٧ ماما ريما</small></footer>
 <a data-en="Reserve" class="btn gold float" href="#reserve">احجزوا</a>
+<dialog id="chat" aria-label="Chat">
+<style>header>a{white-space:nowrap}@media(max-width:700px){header button{padding-inline:14px}}#chat{margin:auto;width:min(420px,calc(100% - 24px));max-height:80dvh;padding:16px;border:1px solid var(--au);border-radius:20px;background:#0b2115;color:#f4f1e8}#chat[open]{display:flex;flex-direction:column;gap:12px}#chat::backdrop{background:#000a}#chat .top{display:flex;justify-content:space-between;align-items:center;color:var(--au)}#chat .log{overflow:auto;min-height:120px}#chat .log p{width:fit-content;max-width:85%;margin-bottom:8px;padding:8px 14px;border-radius:14px;background:#ffffff14;white-space:pre-wrap}#chat .log p.me{margin-inline-start:auto;background:var(--au);color:#0b2115}#chat form{display:flex;gap:8px}#chat input{flex:1;min-width:0;padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;color:#143823;font-weight:400}</style>
+<div class="top"><b data-en="Ask about the table">اسألوا عن سفرتنا</b><button type="button" data-close aria-label="إغلاق / Close">✕</button></div>
+<div class="log" aria-live="polite"><p dir="auto" data-en="Welcome! Ask about the menu, hours or booking.">حيّاكم! اسألوا عن القائمة أو الأوقات أو الحجز.</p></div>
+<form><input required maxlength="500" dir="auto" aria-label="سؤالكم / Your question"><button class="gold" data-en="Send">إرسال</button></form>
+</dialog>
+<script>
+(()=>{
+const CHAT = ''; // paste your Worker URL here
+const box = document.getElementById('chat'), log = box.querySelector('.log'), form = box.querySelector('form'), input = form.firstElementChild, messages = [];
+const show = (text, cls = '') => {
+  const p = Object.assign(document.createElement('p'), { textContent: text, dir: 'auto', className: cls });
+  log.append(p); p.scrollIntoView({ block: 'nearest' }); return p;
+};
+document.getElementById('ask').onclick = () => box.showModal();
+box.querySelector('[data-close]').onclick = () => box.close();
+form.onsubmit = async e => {
+  e.preventDefault();
+  const content = input.value.trim(), en = document.documentElement.lang === 'en';
+  if (!content || form.busy) return;
+  form.busy = true; input.value = ''; show(content, 'me'); messages.push({ role: 'user', content });
+  const p = show('…');
+  try {
+    const res = await fetch(CHAT || 'about:invalid', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages }) });
+    const { reply } = await res.json();
+    p.textContent = reply;
+    if (res.ok) messages.push({ role: 'assistant', content: reply });
+  } catch { p.textContent = en ? 'Chat is unavailable. Please use the booking section.' : 'المحادثة غير متاحة حالياً. تقدرون تحجزون من قسم الحجز.'; }
+  form.busy = false;
+};
+})();
+</script>
 <script>
 const PHONE = '601160991655'; // temporary test number: replace with the restaurant's before launch
 const OPENING = '2027-01-02T12:00:00+04:00';
