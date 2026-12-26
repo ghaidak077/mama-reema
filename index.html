@@ -591,7 +591,6 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 #chat .quick[hidden]{display:none}#chat .quick{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 12px}#chat .quick button{min-height:40px;padding:6px 14px;border:1px solid #c9a254;border-radius:99px;background:#fffaf2;color:inherit}#chat .quick button:hover{background:#c9a25433}
 #chat form{display:flex;gap:8px;padding:12px;background:#fff;border-top:1px solid #14382314}#chat input{flex:1;min-width:0;min-height:48px;padding:0 18px;border:1px solid #14382322;border-radius:99px;background:#f4f1e8;color:inherit;font:inherit;font-size:16px}#chat input:focus{outline:0;border-color:#c9a254}[dir=rtl] #chat input:placeholder-shown{direction:rtl}
 #chat form button{flex:none;width:48px;height:48px;padding:0;display:grid;place-items:center;border:0;border-radius:50%;background:#c9a254;color:#0b2115}
-@media(min-width:701px){.open{padding-inline-start:260px}}
 @media(max-width:700px){#ask{position:static;gap:6px;min-height:46px;padding:4px;padding-inline-end:12px;margin-inline:auto 0;white-space:nowrap;box-shadow:none}#ask i{width:38px;height:38px}#ask i img{width:32px;height:32px}#ask b{font-size:.9rem}#ask small{display:none}
 header{gap:8px!important;padding-inline:10px!important}header>a{gap:6px!important;font-size:1rem!important}header>a img{width:40px}#lang{padding-inline:10px!important}
 #chat{width:100%;max-width:100%;height:88dvh;margin:auto 0 0;border-radius:28px 28px 0 0}}
@@ -615,10 +614,26 @@ const place=()=>wide.matches?document.body.append(b):home.after(b);wide.onchange
 </style><style>
 /* one booking style everywhere */
 .float{display:none!important}
-.cta,#tray .gold,header nav a[href="#reserve"]{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#c9a254;border-color:#c9a254;color:#0b2115;font-weight:700}
-.cta:before,#tray .gold:before,header nav a[href="#reserve"]:before{content:"";width:1.15em;height:1.15em;flex:none;background:currentColor;mask:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>') center/contain no-repeat}
-@media(min-width:701px){header nav{align-items:center}header nav a[href="#reserve"]{order:1;padding:10px 22px;border-radius:99px;text-decoration:none}header nav a[href="#reserve"]:after{display:none}}
+.cta,#tray .gold,header nav a[href="#reserve"],header .navbook{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#c9a254;border-color:#c9a254;color:#0b2115;font-weight:700}
+.cta:before,#tray .gold:before,header nav a[href="#reserve"]:before,header .navbook:before{content:"";width:1.15em;height:1.15em;flex:none;background:currentColor;mask:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>') center/contain no-repeat}
+@media(min-width:99999px){header nav a[href="#reserve"]{order:1;padding:10px 22px;border-radius:99px;text-decoration:none}header nav a[href="#reserve"]:after{display:none}}
+</style><style>
+/* desktop: one quiet header, one gold action */
+@media(min-width:701px){
+header .navbook{order:9;min-height:44px;padding:0 20px;border-radius:12px;text-decoration:none;margin-inline:auto 10px;transition:opacity .25s,visibility .25s}
+body.athero header .navbook{opacity:0;visibility:hidden}
+header #lang{min-height:44px;padding:0 16px;border:0;margin:0}.open{padding-inline-end:150px}
+#ask{min-height:52px;padding:0 20px;gap:10px;border:1px solid #c9a254;background:#0b2115;color:#f4f1e8;box-shadow:0 8px 24px #0006;inset-inline-start:auto;inset-inline-end:24px;bottom:24px}
+#ask i,#ask small{display:none}#ask .mi{display:block;width:22px;height:22px;fill:none;stroke:#e0bd72;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#ask b{font-size:1rem}
+}
 </style>
+<script>
+(()=>{
+const a=$('header a[href="#reserve"]'),spot=document.createComment('book'),wide=matchMedia('(min-width:701px)');a.before(spot);
+const place=()=>{a.classList.toggle('navbook',wide.matches);wide.matches?$('#lang').before(a):spot.after(a)};wide.addEventListener('change',place);place();
+new IntersectionObserver(([e])=>document.body.classList.toggle('athero',e.isIntersecting)).observe($('.hero .cta'));
+})();
+</script>
 <script>$('.wanum .num').textContent = '+' + PHONE;</script>
 </body>
 </html>
