@@ -274,13 +274,14 @@ const tray = () => {
   bar.firstChild.textContent = en ? `${picked.length} picked, OMR ${total.toFixed(3)}` : `اخترتوا ${picked.length.toLocaleString('ar-EG')}، ${total.toLocaleString('ar-EG', { minimumFractionDigits: 3 })} ر.ع`;
   bar.lastChild.textContent = en ? 'Add to booking' : 'أضيفوه للحجز';
 };
-const cards = list => el('ul', { className: 'dishes' }, ...list.map(li => {
-  const add = el('button', { type: 'button', li, ariaLabel: `${isEn() ? 'Add' : 'إضافة'} ${name(li)}`, onclick: () => {
+const cards = (list, en = isEn()) => el('ul', { className: 'dishes', dir: en ? 'ltr' : 'rtl' }, ...list.map(li => {
+  const text = q => { const n = li.querySelector(q); return n.dataset[en ? 'en' : 'ar'] ?? n.textContent; };
+  const add = el('button', { type: 'button', li, ariaLabel: `${en ? 'Add' : 'إضافة'} ${text('b')}`, onclick: () => {
     const box = li.querySelector('input'); box.checked = !box.checked; box.dispatchEvent(new Event('change', { bubbles: true })); sync(); tray();
   } });
   return el('li', { className: 'dish' },
     el('img', { src: li.querySelector('img').src, alt: '' }),
-    el('div', {}, el('b', { textContent: name(li) }), el('small', { textContent: li.querySelector('span').textContent }), el('em', { textContent: li.querySelector('em').textContent })), add);
+    el('div', {}, el('b', { textContent: text('b') }), el('small', { textContent: text('span') }), el('em', { textContent: text('em') })), add);
 }));
 bar.lastChild.onclick = () => { box.close(); $('#reserve').scrollIntoView(); };
 
@@ -307,7 +308,7 @@ const chips = (menu = false) => {
 box.querySelector('[data-close]').onclick = () => box.close();
 form.onsubmit = async e => {
   e.preventDefault();
-  const content = input.value.trim(), en = document.documentElement.lang === 'en';
+  const content = input.value.trim(), en = !/[\u0600-\u06FF]/.test(content); // answer in the question's language
   if (!content || form.busy) return;
   form.busy = true; input.value = ''; show(content, 'me'); messages.push({ role: 'user', content });
   const p = show('', 'typing');
@@ -321,7 +322,7 @@ form.onsubmit = async e => {
       // drop the lines the cards replace
       const names = list.flatMap(li => ['ar', 'en'].map(k => norm(li.querySelector('b').dataset[k] || '\0')));
       p.textContent = reply.split('\n').filter(l => !names.some(n => norm(l).replace(/^[\s\-•\d.)]+/, '').startsWith(n))).join('\n').trim() || (en ? 'Here you go:' : 'تفضلوا:');
-      p.after(cards(list)); sync();
+      p.after(cards(list, en)); sync();
     }
   } catch { p.textContent = en ? 'Chat is unavailable. Please use the booking section.' : 'المحادثة غير متاحة حالياً. تقدرون تحجزون من قسم الحجز.'; }
   p.className = ''; form.busy = false;
