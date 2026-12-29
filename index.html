@@ -803,4 +803,11 @@ section h2{font-size:clamp(2rem,4.2vw,3.2rem);line-height:1.25}
 @keyframes settle{from{scale:1.12}}
 </style>
 <style>.hero .facts{color:#f4f1e8;opacity:1;text-shadow:0 1px 8px #000a}</style>
-<style>.veg-btn{display:none!important}.cols>div>p{text-align:center}</style>
+<style>.veg-btn{display:none!important}.cols>div>p{text-align:center}/* section tabs: readable on phones, all visible on desktop; chat menu leaves room for the chat */
+.sets+.tabs button{flex:none!important;flex-direction:row;white-space:nowrap;gap:6px;min-height:48px;padding:8px 16px;border-radius:99px;font-size:.95rem}
+@media(min-width:701px){.sets+.tabs{position:static;flex-wrap:wrap!important;justify-content:center;overflow:visible;max-width:1040px;margin-inline:auto;background:none;box-shadow:none}}
+#chat .quick.menu{display:flex;flex-wrap:wrap;justify-content:center;max-height:40%;overflow-y:auto;scrollbar-width:thin}
+#chat .quick.menu button{flex:auto;min-height:44px;padding:6px 14px}
+#chat .quick.menu button:last-child{flex-basis:100%}
+#chat .log{scrollbar-width:thin;min-height:0}
+</style>
